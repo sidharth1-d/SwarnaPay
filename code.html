@@ -1,0 +1,1482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWARNAPAY — Kuttipuram Jewellers &amp; Bullion Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C5A059',
+        'bullion': '#E9C349',
+        'steel-teal': '#4E7A8E',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'light-primary': '#735C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D4AF37',
+        'light-on-primary-container': '#241A00',
+        'light-secondary': '#6D5D2F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F7E1A6',
+        'light-on-secondary-container': '#241A00',
+        'light-tertiary': '#4E7A8E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D0E7F2',
+        'light-on-tertiary-container': '#09212C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F0',
+        'light-on-background': '#16181D',
+        'light-surface': '#FAF7F0',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EEE8DA',
+        'light-surface-container-high': '#E6DFCF',
+        'light-surface-container-highest': '#DDD5C3',
+        'light-on-surface': '#16181D',
+        'light-surface-variant': '#E6DFCF',
+        'light-on-surface-variant': '#4F4A3E',
+        'light-outline': '#7D786C',
+        'light-outline-variant': '#D0C8B6',
+        'light-inverse-surface': '#1A1E25',
+        'light-inverse-on-surface': '#F1ECE1',
+        'light-inverse-primary': '#E9C349',
+        'dark-primary': '#E9C349',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#C5A059',
+        'dark-on-primary-container': '#181204',
+        'dark-secondary': '#DAC58D',
+        'dark-on-secondary': '#2B2104',
+        'dark-secondary-container': '#262932',
+        'dark-on-secondary-container': '#E2DAC6',
+        'dark-tertiary': '#7FA9BE',
+        'dark-on-tertiary': '#09212C',
+        'dark-tertiary-container': '#1D323E',
+        'dark-on-tertiary-container': '#C2DFEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0D10',
+        'dark-on-background': '#F1ECE1',
+        'dark-surface': '#101216',
+        'dark-surface-dim': '#0B0D10',
+        'dark-surface-bright': '#262A33',
+        'dark-surface-container-lowest': '#08090C',
+        'dark-surface-container-low': '#15181E',
+        'dark-surface-container': '#1A1E25',
+        'dark-surface-container-high': '#21262F',
+        'dark-surface-container-highest': '#2A303B',
+        'dark-on-surface': '#F1ECE1',
+        'dark-surface-variant': '#262A33',
+        'dark-on-surface-variant': '#B5AFA2',
+        'dark-outline': '#7D786C',
+        'dark-outline-variant': '#2D323D',
+        'dark-inverse-surface': '#F1ECE1',
+        'dark-inverse-on-surface': '#16181D',
+        'dark-inverse-primary': '#735C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    canvas#xau3d { touch-action: none; }
+    @keyframes bullion-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: bullion-marquee 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <!-- 3D Gold Bullion Loading Sequence -->
+  <div id="swarnapay-preloader" role="status" aria-label="Loading SWARNAPAY Bullion Desk" class="fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col items-center justify-center gap-gutter-lg transition-opacity duration-surface-exit ease-surface-exit">
+    <div class="relative flex items-center justify-center">
+      <canvas id="loader-3d-canvas" width="240" height="240" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="flex flex-col items-center gap-gutter-xs text-center px-gutter-md">
+      <span class="font-headline text-headline-md tracking-widest text-dark-primary" data-design-text-token="headline-md">SWARNAPAY</span>
+      <span id="loader-status" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ASSAYING KERALA 24K · MCX · XAU/USD</span>
+    </div>
+
+    <div class="w-56 flex flex-col gap-gutter-xs">
+      <div class="w-full h-1 rounded-full bg-dark-surface-container-high overflow-hidden">
+        <div id="loader-bar" class="h-full bg-dark-primary transition-transform duration-state-change origin-left" style="transform: scaleX(0);"></div>
+      </div>
+      <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+        <span id="loader-pct" data-design-text-token="mono-sm">0%</span>
+        <button id="skip-loader-btn" type="button" class="text-dark-primary hover:underline">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Flagship Header (Light Mode with Obsidian Market Ticker Bar) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
+      <!-- Top Institutional Bullion Marquee Bar -->
+      <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-dark-outline-variant overflow-hidden marquee-wrap" aria-label="Live Kerala gold, MCX, and FX ticker">
+        <div class="marquee-track py-gutter-xs font-mono text-mono-sm tabular-nums">
+          <!-- Track Copy 1 -->
+          <div class="flex items-center gap-gutter-lg pr-gutter-lg shrink-0">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span class="text-light-inverse-primary" data-design-text-token="mono-sm">KUTTIPURAM DESK OPEN</span>
+              <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">· 09:30 – 20:00 IST</span>
+            </span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">KERALA 24K <strong class="text-light-inverse-on-surface">₹12,764/g</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">KERALA 22K <strong class="text-light-inverse-primary">₹11,700/g</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">18K <strong class="text-light-inverse-on-surface">₹9,573/g</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">MCX GOLD FEB <strong class="text-light-inverse-on-surface">₹1,26,150/10g</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">XAU/USD <strong class="text-success">$3,683.06/oz</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">USD/INR <strong class="text-light-inverse-on-surface">₹92.29</strong></span>
+            <span class="text-dark-outline-variant" aria-hidden="true">|</span>
+            <span class="text-light-inverse-primary" data-design-text-token="mono-sm">BIS 916 HUID · 0% MELTING DEDUCTION</span>
+          </div>
+          <!-- Track Copy 2 (Seamless Loop) -->
+          <div class="flex items-center gap-gutter-lg pr-gutter-lg shrink-0" aria-hidden="true">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+              <span class="text-light-inverse-primary" data-design-text-token="mono-sm">KUTTIPURAM DESK OPEN</span>
+              <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">· 09:30 – 20:00 IST</span>
+            </span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">KERALA 24K <strong class="text-light-inverse-on-surface">₹12,764/g</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">KERALA 22K <strong class="text-light-inverse-primary">₹11,700/g</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">18K <strong class="text-light-inverse-on-surface">₹9,573/g</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">MCX GOLD FEB <strong class="text-light-inverse-on-surface">₹1,26,150/10g</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">XAU/USD <strong class="text-success">$3,683.06/oz</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-dark-on-surface-variant" data-design-text-token="mono-sm">USD/INR <strong class="text-light-inverse-on-surface">₹92.29</strong></span>
+            <span class="text-dark-outline-variant">|</span>
+            <span class="text-light-inverse-primary" data-design-text-token="mono-sm">BIS 916 HUID · 0% MELTING DEDUCTION</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Brand & Navigation Bar -->
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-xl">
+        <!-- Brand Logo -->
+        <a href="#top" class="inline-flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group shrink-0">
+          <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0">
+            <polygon points="14,2 30,2 42,14 42,30 30,42 14,42 2,30 2,14" class="fill-light-surface-container stroke-light-primary" stroke-width="1.5"></polygon>
+            <polygon points="15.5,5.5 28.5,5.5 38.5,15.5 38.5,28.5 28.5,38.5 15.5,38.5 5.5,28.5 5.5,15.5" class="stroke-light-outline-variant" stroke-width="0.9"></polygon>
+            <path d="M22 10.5L31 18L22 33.5L13 18L22 10.5Z" class="fill-light-surface stroke-light-primary" stroke-width="1.4" stroke-linejoin="round"></path>
+            <path d="M13 18H31M22 10.5V33.5" class="stroke-accent" stroke-width="1.15"></path>
+            <circle cx="22" cy="18" r="2.1" class="fill-light-primary"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-widest text-light-on-surface" data-design-text-token="title-lg">SWARNAPAY</span>
+            <span class="font-mono text-mono-sm tracking-wider text-light-primary" data-design-text-token="mono-sm">BULLION &amp; JEWELLERY HOUSE</span>
+          </div>
+        </a>
+
+        <!-- Center Editorial Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#top" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Live Rates</a>
+          <a href="#quote-desk" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Sell Old Gold</a>
+          <a href="#quote-desk" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Jewellery</a>
+          <a href="#location-map" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Showroom</a>
+        </nav>
+
+        <!-- Direct Desk Call & Primary Quote CTA -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="tel:987654321" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change tabular-nums">
+            <span class="material-symbols-outlined text-light-primary" style="font-size: 16px;" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-sm">987654321</span>
+          </a>
+
+          <a href="#quote-desk" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container">
+            <span data-design-text-token="label-lg">Get Instant Quote</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Section 1: Jeweller Editorial + Local/MCX/Tax Sub-Division & Dark TradingView Chart -->
+      <section aria-label="Kerala Local, MCX, Tax Rates and TradingView XAUUSD Chart" class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column (5 cols): Editorial + Local, MCX & Tax Sub-Division -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KUTTIPURAM, MALAPPURAM · LIVE ASSAY</span>
+              <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Pure Kerala Gold Value, Indexed to Live Markets.
+              </h1>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Transparent 22K &amp; 24K pricing benchmarked against MCX futures and XAU/USD spot—with clear tax and zero hidden melting deductions.
+              </p>
+            </div>
+
+            <!-- Sub-Division 1: Local Kerala & MCX Rates -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">LOCAL KERALA &amp; MCX RATES</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">DEC 17, 2026</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kerala 24K (99.9%)</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹12,764 / g</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kerala 22K (91.6%)</span>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹11,700 / g</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">MCX Gold (Feb)</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹1,26,150 / 10g</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">USD / INR Spot</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹92.29</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-Division 2: Tax & Duty Breakdown -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TAX &amp; DUTY STRUCTURE</span>
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3% GST</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Retail purchase</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">0% Tax</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Old-gold sale</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6% Duty</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In MCX spot</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary & Secondary Hero Actions -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#quote-desk" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-lg">Value Old Gold</span>
+              </a>
+              <a href="#location-map" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-lg">Kuttipuram Map</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Dark-Theme TradingView-Style Chart with Support & Resistance -->
+          <div class="lg:col-span-7">
+            <div class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface">
+              <!-- Dark Chart Top Bar -->
+              <div class="px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">XAU/USD · TRADINGVIEW SPOT</span>
+                    <span id="hud-change" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+0.59%</span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline gap-gutter-md">
+                    <span id="hud-price" class="font-mono text-title-lg text-dark-on-surface tabular-nums" data-design-text-token="title-lg">$3,683.06</span>
+                    <span id="hud-ohlc" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">O 3,689.60 · H 3,694.20 · L 3,678.10</span>
+                  </div>
+                </div>
+
+                <!-- Timeframe & S/R Controls -->
+                <div class="flex items-center gap-gutter-sm">
+                  <div role="tablist" aria-label="Chart timeframe" class="inline-flex p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-gutter-xs">
+                    <button type="button" data-tf="1H" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1H</button>
+                    <button type="button" data-tf="4H" class="tf-btn px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-mono text-mono-sm">4H</button>
+                    <button type="button" data-tf="1D" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1D</button>
+                    <button type="button" data-tf="1W" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1W</button>
+                  </div>
+                  <button id="toggle-sr-btn" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded border border-dark-primary bg-dark-surface-container font-mono text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                    S/R On
+                  </button>
+                </div>
+              </div>
+
+              <!-- Support & Resistance Legend Strip -->
+              <div class="px-gutter-lg py-gutter-xs border-b border-dark-outline-variant bg-dark-surface-dim flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm tabular-nums">
+                  <span id="sr-res-label" class="text-dark-error" data-design-text-token="mono-sm">R1 $3,718.20</span>
+                  <span id="sr-sup-label" class="text-success" data-design-text-token="mono-sm">S1 $3,644.20</span>
+                </div>
+                <span id="hud-candle-label" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hover chart for crosshair &amp; OHLC</span>
+              </div>
+
+              <!-- TradingView-Style Dark Canvas -->
+              <div class="relative">
+                <canvas id="xau-tv" class="w-full block cursor-crosshair" style="height: 360px;" aria-label="Dark-theme TradingView-style XAUUSD candlestick chart with Support and Resistance"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Brand Trust & Hallmark Authority Strip -->
+      <section aria-label="SWARNAPAY Assay &amp; Trust Standards" class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-md grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">verified</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">BIS 916 Hallmarked</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Certified Kerala purity standard</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">science</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">XRF Purity Testing</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-destructive live carat assay</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">percent</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Zero Melting Deduction</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Full market weight paid on old gold</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">bolt</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Instant IMPS / Cash</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Same-minute settlement at desk</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Quote & Transaction Workbench (Light Mode) -->
+      <section id="quote-desk" class="py-section bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">JEWELLERY &amp; EXCHANGE DESK</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Select Your Service
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Choose whether you are buying new hallmarked jewellery or selling old gold for an instant mail-dispatched quote.
+            </p>
+          </div>
+
+          <!-- Two Option Selector Cards -->
+          <div role="tablist" aria-label="Transaction mode" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Option 1: Buying Jewelry -->
+            <button role="tab" id="mode-buy-tab" aria-selected="false" aria-controls="panel-buy" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">diamond</span>
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buying Jewelry</span>
+                </div>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant" data-design-text-token="mono-sm">SHOWROOM</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Explore BIS-hallmarked 22K bridal ornaments, sovereign coins, and bespoke goldsmith pieces.
+              </p>
+            </button>
+
+            <!-- Option 2: Sell Old Gold -->
+            <button role="tab" id="mode-sell-tab" aria-selected="true" aria-controls="panel-sell" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary" aria-hidden="true">payments</span>
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sell Old Gold</span>
+                </div>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary" data-design-text-token="mono-sm">INSTANT QUOTE</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Enter your gold quantity and purity to calculate today&#39;s payout and dispatch directly to our mail desk.
+              </p>
+            </button>
+          </div>
+
+          <!-- Panel 1: Buying Jewelry (Under Construction) -->
+          <div role="tabpanel" id="panel-buy" aria-labelledby="mode-buy-tab" hidden class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+            <div class="flex items-start gap-gutter-lg max-w-2xl">
+              <div class="p-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 32px;" aria-hidden="true">construction</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">STATUS · UNDER CONSTRUCTION</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Online Jewellery Catalogue is Under Construction
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Our digital 22K &amp; 24K jewellery storefront is currently being crafted. Please visit our Kuttipuram, Malappuram showroom or switch to Sell Old Gold for an instant valuation.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <button id="switch-to-sell-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
+                <span data-design-text-token="label-lg">Switch to Sell Old Gold</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Sell Old Gold (Live Calculator + Auto Mail Dispatch) -->
+          <div role="tabpanel" id="panel-sell" aria-labelledby="mode-sell-tab" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left Form: Quantity, Purity & Client Details -->
+            <form id="sell-gold-form" class="lg:col-span-7 p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Old Gold Quotation</h3>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">22K ₹11,700/g · USD/INR ₹92.29</span>
+              </div>
+
+              <!-- Purity Selector -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gold Purity (Karat)</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Gold purity">
+                  <button type="button" data-karat="24" data-rate="12764" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">24K</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹12,764/g</span>
+                  </button>
+                  <button type="button" data-karat="22" data-rate="11700" class="karat-btn p-gutter-md rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+                    <span class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">22K</span>
+                    <span class="font-mono text-mono-sm text-light-on-secondary-container tabular-nums" data-design-text-token="mono-sm">₹11,700/g</span>
+                  </button>
+                  <button type="button" data-karat="18" data-rate="9573" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">18K</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹9,573/g</span>
+                  </button>
+                  <button type="button" data-karat="14" data-rate="7446" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">14K</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹7,446/g</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Weight / Quantity Input -->
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Quantity / Net Weight (Grams)</span>
+                  <input id="gold-weight-input" type="number" step="0.1" min="0.1" max="10000" value="8.0" required placeholder="e.g. 8.0" aria-describedby="weight-hint" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <span id="weight-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter net gold weight excluding stones or enamel</span>
+                </label>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-body text-body-sm text-light-on-surface-variant mr-gutter-xs" data-design-text-token="body-sm">Quick weight:</span>
+                  <button type="button" data-weight="4" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">4g</button>
+                  <button type="button" data-weight="8" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">8g (1 Pavan)</button>
+                  <button type="button" data-weight="16" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">16g</button>
+                  <button type="button" data-weight="40" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">40g</button>
+                </div>
+              </div>
+
+              <!-- Client Contact Details for Auto-Mail -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your Name</span>
+                  <input id="client-name-input" type="text" required placeholder="e.g. Arun Menon" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Phone Number</span>
+                  <input id="client-phone-input" type="tel" inputmode="numeric" required placeholder="e.g. 9876543210" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+              </div>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your Email (Optional for Copy)</span>
+                <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+                  <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+                  <input id="client-email-input" type="email" placeholder="you@domain.com" inputmode="email" class="w-full bg-transparent border-0 p-0 text-light-on-surface placeholder-light-outline font-body text-body-md focus:ring-0">
+                </div>
+              </label>
+
+              <!-- Submit Action -->
+              <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Automatically sends quote to xyz@gmail.com
+                </span>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button id="dispatch-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">Dispatch Quote to Mail</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Right Summary: Live Valuation Readout & Auto-Mail Confirmation -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <!-- COMPONENT: card-outlined -->
+              <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+                <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ESTIMATED PAYOUT</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live Old-Gold Value</h3>
+                  </div>
+                  <span id="summary-karat-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container tabular-nums" data-design-text-token="mono-sm">22K · 91.6%</span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span id="estimate-inr" class="font-mono text-display-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">₹93,600.00</span>
+                  <span id="estimate-usd" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">≈ $1,014.19 USD at ₹92.29/USD</span>
+                </div>
+
+                <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Applied Rate / g</dt>
+                    <dd id="summary-rate" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹11,700.00</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net Weight</dt>
+                    <dd id="summary-weight" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8.00 g</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Melting Deduction</dt>
+                    <dd class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">₹0.00 (0%)</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Settlement</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Same-Day IMPS / Cash</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <!-- Dispatch Receipt (shown after submitting quote) -->
+              <div id="dispatch-receipt" hidden class="p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-primary" aria-hidden="true">mark_email_read</span>
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quote Dispatched to Mail</span>
+                  </div>
+                  <span id="receipt-ref" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">REF #SWP-8419</span>
+                </div>
+                <p id="receipt-summary" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Your valuation has been prepared for xyz@gmail.com.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                  <a id="mailto-fallback-link" href="mailto:xyz@gmail.com" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-primary hover:border-light-primary">
+                    <span data-design-text-token="label-lg">Open Mail App</span>
+                  </a>
+                  <button id="copy-quote-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-on-surface hover:border-light-primary">
+                    <span data-design-text-token="label-lg">Copy Summary</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: Kuttipuram Location Map & Contact Details -->
+      <section id="location-map" class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Architectural Street & Landmark Map of Kuttipuram, Malappuram -->
+          <div class="lg:col-span-7 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col">
+            <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">map</span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kuttipuram, Malappuram — Showroom Map</span>
+              </div>
+              <a href="https://maps.google.com/?q=Kuttipuram,Malappuram,Kerala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Open in Maps</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+
+            <div class="relative flex-1 min-h-72 bg-light-surface-container">
+              <svg viewBox="0 0 720 320" class="w-full h-full block" role="img" aria-label="Map of SWARNAPAY in Kuttipuram, Malappuram near NH-66 and Bharathapuzha">
+                <!-- Base Land -->
+                <rect width="720" height="320" fill="#EEE8DA"></rect>
+                <!-- Subtle Parcel Grid -->
+                <g stroke="#DDD5C3" stroke-width="1">
+                  <line x1="0" y1="80" x2="720" y2="80"></line>
+                  <line x1="0" y1="160" x2="720" y2="160"></line>
+                  <line x1="0" y1="240" x2="720" y2="240"></line>
+                  <line x1="140" y1="0" x2="140" y2="320"></line>
+                  <line x1="280" y1="0" x2="280" y2="320"></line>
+                  <line x1="420" y1="0" x2="420" y2="320"></line>
+                  <line x1="560" y1="0" x2="560" y2="320"></line>
+                </g>
+
+                <!-- Bharathapuzha River -->
+                <path d="M-20 250 C 140 230, 260 285, 420 255 C 550 230, 650 265, 740 245 L 740 285 C 650 305, 550 270, 420 295 C 260 325, 140 270, -20 290 Z" fill="#D0E7F2" stroke="#4E7A8E" stroke-width="1.2"></path>
+                <text x="530" y="268" fill="#09212C" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Bharathapuzha River</text>
+
+                <!-- NH-66 Highway -->
+                <path d="M 190 -10 L 265 140 L 295 330" fill="none" stroke="#FFFFFF" stroke-width="14"></path>
+                <path d="M 190 -10 L 265 140 L 295 330" fill="none" stroke="#C5A059" stroke-width="2" stroke-dasharray="6 4"></path>
+                <rect x="218" y="42" width="52" height="20" rx="4" fill="#16181D"></rect>
+                <text x="244" y="56" text-anchor="middle" fill="#FAF7F0" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">NH-66</text>
+
+                <!-- Malappuram / Thrissur Cross Road -->
+                <path d="M -10 155 L 730 125" fill="none" stroke="#FFFFFF" stroke-width="10"></path>
+                <path d="M -10 155 L 730 125" fill="none" stroke="#B5AFA2" stroke-width="1"></path>
+                <text x="565" y="116" fill="#4F4A3E" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Malappuram Road</text>
+
+                <!-- Kuttipuram Railway Station -->
+                <g transform="translate(120, 118)">
+                  <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#FAF7F0" stroke="#4F4A3E" stroke-width="1.5"></rect>
+                  <text x="0" y="4" text-anchor="middle" fill="#16181D" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">R</text>
+                  <text x="0" y="24" text-anchor="middle" fill="#4F4A3E" font-family="Poppins, sans-serif" font-size="11">Kuttipuram Jn.</text>
+                </g>
+
+                <!-- SWARNAPAY Showroom Pin -->
+                <g transform="translate(348, 138)">
+                  <circle cx="0" cy="0" r="24" fill="#D4AF37" fill-opacity="0.22"></circle>
+                  <circle cx="0" cy="0" r="10" fill="#735C00" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <rect x="16" y="-22" width="168" height="44" rx="6" fill="#16181D"></rect>
+                  <text x="28" y="-4" fill="#E9C349" font-family="Playfair, serif" font-size="13" font-weight="600">SWARNAPAY</text>
+                  <text x="28" y="13" fill="#FAF7F0" font-family="Poppins, sans-serif" font-size="11">Kuttipuram, Malappuram</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Column: Address, Call & Mail Details -->
+          <div class="lg:col-span-5 p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">VISIT OR CONTACT US</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kuttipuram Bullion Desk</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Walk in for spectrometer purity testing and instant settlement, or call ahead to lock your rate.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ADDRESS</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kuttipuram, Malappuram, Kerala</span>
+                </div>
+              </div>
+
+              <a href="tel:987654321" class="flex items-center gap-gutter-md group">
+                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CALL</span>
+                  <span class="font-mono text-mono-md text-light-on-surface group-hover:text-light-primary tabular-nums" data-design-text-token="mono-md">987654321</span>
+                </div>
+              </a>
+
+              <a href="mailto:xyz@gmail.com" class="flex items-center gap-gutter-md group">
+                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MAIL</span>
+                  <span class="font-mono text-mono-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="mono-md">xyz@gmail.com</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Branded Bottom Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0">
+            <polygon points="14,2 30,2 42,14 42,30 30,42 14,42 2,30 2,14" class="fill-light-surface-container stroke-light-primary" stroke-width="2"></polygon>
+            <path d="M22 10.5L31 18L22 33.5L13 18L22 10.5Z" class="fill-light-surface stroke-light-primary" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M13 18H31M22 10.5V33.5" class="stroke-accent" stroke-width="1.4"></path>
+          </svg>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 SWARNAPAY · The Gold Exchange House · Kuttipuram, Malappuram · 987654321 · xyz@gmail.com</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button id="replay-loader-btn" type="button" class="font-mono text-mono-sm text-light-primary hover:underline">Replay 3D Intro</button>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">BIS 916 · KERALA BULLION</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // =========================================================
+      // 0. 3D ROTATING GOLD PRISM & ORBITAL ASSAY PRELOADER
+      // =========================================================
+      const preloader = document.getElementById('swarnapay-preloader');
+      const loaderCanvas = document.getElementById('loader-3d-canvas');
+      const loaderCtx = loaderCanvas.getContext('2d');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPct = document.getElementById('loader-pct');
+      const loaderStatus = document.getElementById('loader-status');
+      const skipLoaderBtn = document.getElementById('skip-loader-btn');
+      const replayLoaderBtn = document.getElementById('replay-loader-btn');
+
+      let loaderRaf = null;
+      let loaderDone = false;
+
+      function hidePreloader() {
+        if (loaderDone) return;
+        loaderDone = true;
+        if (loaderRaf) cancelAnimationFrame(loaderRaf);
+        preloader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          preloader.hidden = true;
+        }, 200);
+      }
+
+      function run3DPreloader(durationMs) {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          preloader.hidden = true;
+          loaderDone = true;
+          return;
+        }
+        loaderDone = false;
+        preloader.hidden = false;
+        preloader.classList.remove('opacity-0', 'pointer-events-none');
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        loaderCanvas.width = 240 * dpr;
+        loaderCanvas.height = 240 * dpr;
+        loaderCanvas.style.width = '240px';
+        loaderCanvas.style.height = '240px';
+        loaderCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // 3D Faceted Bullion Octahedron / Ingot Diamond Vertices
+        const verts = [
+          [0, -68, 0],   // Top apex
+          [48, -12, 0],  // Mid ring
+          [0, -12, 48],
+          [-48, -12, 0],
+          [0, -12, -48],
+          [34, 48, 0],   // Lower bevel
+          [0, 48, 34],
+          [-34, 48, 0],
+          [0, 48, -34],
+          [0, 72, 0]     // Bottom apex
+        ];
+
+        const faces = [
+          { idx: [0, 1, 2], base: [242, 202, 80] },
+          { idx: [0, 2, 3], base: [212, 175, 55] },
+          { idx: [0, 3, 4], base: [175, 141, 17] },
+          { idx: [0, 4, 1], base: [233, 195, 73] },
+          { idx: [1, 5, 6, 2], base: [197, 160, 89] },
+          { idx: [2, 6, 7, 3], base: [160, 126, 40] },
+          { idx: [3, 7, 8, 4], base: [120, 92, 20] },
+          { idx: [4, 8, 5, 1], base: [220, 182, 68] },
+          { idx: [9, 6, 5], base: [145, 112, 30] },
+          { idx: [9, 7, 6], base: [115, 88, 18] },
+          { idx: [9, 8, 7], base: [95, 72, 14] },
+          { idx: [9, 5, 8], base: [185, 148, 52] }
+        ];
+
+        const startTime = performance.now();
+
+        function frame(now) {
+          if (loaderDone) return;
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / durationMs);
+          const angleY = elapsed * 0.0028;
+          const angleX = Math.sin(elapsed * 0.0016) * 0.28 + 0.22;
+
+          loaderBar.style.transform = `scaleX(${progress.toFixed(3)})`;
+          loaderPct.textContent = `${Math.round(progress * 100)}%`;
+          if (progress > 0.65) {
+            loaderStatus.textContent = 'SYNCED · ₹11,700/g (22K) · $3,683.06/OZ';
+          } else if (progress > 0.3) {
+            loaderStatus.textContent = 'LOADING MCX & XAU/USD ORDERBOOK';
+          } else {
+            loaderStatus.textContent = 'ASSAYING KERALA 24K · MCX · XAU/USD';
+          }
+
+          loaderCtx.clearRect(0, 0, 240, 240);
+
+          // Rotating 3D Orbital Assay Rings
+          loaderCtx.save();
+          loaderCtx.translate(120, 120);
+          loaderCtx.rotate(angleY * 0.6);
+          loaderCtx.strokeStyle = 'rgba(233, 195, 73, 0.28)';
+          loaderCtx.lineWidth = 1.25;
+          loaderCtx.beginPath();
+          loaderCtx.ellipse(0, 0, 96, 34, 0.35, 0, Math.PI * 2);
+          loaderCtx.stroke();
+
+          loaderCtx.rotate(-angleY * 1.1);
+          loaderCtx.strokeStyle = 'rgba(127, 169, 190, 0.25)';
+          loaderCtx.beginPath();
+          loaderCtx.ellipse(0, 0, 88, 28, -0.55, 0, Math.PI * 2);
+          loaderCtx.stroke();
+          loaderCtx.restore();
+
+          // Project 3D Gold Prism
+          const cy = Math.cos(angleY), sy = Math.sin(angleY);
+          const cx = Math.cos(angleX), sx = Math.sin(angleX);
+
+          const proj = verts.map(([vx, vy, vz]) => {
+            const x1 = vx * cy - vz * sy;
+            const z1 = vx * sy + vz * cy;
+            const y2 = vy * cx - z1 * sx;
+            const z2 = vy * sx + z1 * cx;
+            const scale = 280 / (280 + z2);
+            return { x: 120 + x1 * scale, y: 120 + y2 * scale, z: z2 };
+          });
+
+          const sorted = faces.map((f) => {
+            const avgZ = f.idx.reduce((acc, id) => acc + proj[id].z, 0) / f.idx.length;
+            return { f, avgZ };
+          }).sort((a, b) => b.avgZ - a.avgZ);
+
+          for (const { f, avgZ } of sorted) {
+            const shade = Math.max(0.45, Math.min(1.15, 0.88 - avgZ * 0.006));
+            const [r, g, b] = f.base;
+            loaderCtx.beginPath();
+            loaderCtx.moveTo(proj[f.idx[0]].x, proj[f.idx[0]].y);
+            for (let i = 1; i < f.idx.length; i++) {
+              loaderCtx.lineTo(proj[f.idx[i]].x, proj[f.idx[i]].y);
+            }
+            loaderCtx.closePath();
+            loaderCtx.fillStyle = `rgb(${Math.min(255, Math.round(r * shade))}, ${Math.min(255, Math.round(g * shade))}, ${Math.min(255, Math.round(b * shade))})`;
+            loaderCtx.fill();
+            loaderCtx.strokeStyle = 'rgba(255, 239, 204, 0.55)';
+            loaderCtx.lineWidth = 0.9;
+            loaderCtx.stroke();
+          }
+
+          if (progress < 1) {
+            loaderRaf = requestAnimationFrame(frame);
+          } else {
+            setTimeout(hidePreloader, 120);
+          }
+        }
+
+        loaderRaf = requestAnimationFrame(frame);
+      }
+
+      skipLoaderBtn.addEventListener('click', hidePreloader);
+      replayLoaderBtn.addEventListener('click', () => run3DPreloader(1500));
+      run3DPreloader(650);
+
+      // =========================================================
+      // 1. DARK-THEME TRADINGVIEW-STYLE XAUUSD CHART + SUPPORT/RESISTANCE
+      // =========================================================
+      const canvas = document.getElementById('xau-tv');
+      const ctx = canvas.getContext('2d');
+      const hudPrice = document.getElementById('hud-price');
+      const hudChange = document.getElementById('hud-change');
+      const hudOhlc = document.getElementById('hud-ohlc');
+      const hudCandleLabel = document.getElementById('hud-candle-label');
+      const srResLabel = document.getElementById('sr-res-label');
+      const srSupLabel = document.getElementById('sr-sup-label');
+      const toggleSrBtn = document.getElementById('toggle-sr-btn');
+
+      const TIMEFRAMES = {
+        '1H': {
+          label: '1H',
+          base: 3671.40,
+          res: 3704.07,
+          sup: 3661.20,
+          candles: [
+            [3666.2, 3674.8, 3662.5, 3672.1, 14], [3672.1, 3679.4, 3669.0, 3676.8, 19],
+            [3676.8, 3681.2, 3670.5, 3673.4, 16], [3673.4, 3677.0, 3665.1, 3667.9, 22],
+            [3667.9, 3672.5, 3661.2, 3670.8, 25], [3670.8, 3684.6, 3668.4, 3682.1, 31],
+            [3682.1, 3691.5, 3678.9, 3688.7, 28], [3688.7, 3696.2, 3681.0, 3684.3, 21],
+            [3684.3, 3689.1, 3675.4, 3677.2, 18], [3677.2, 3686.5, 3674.0, 3685.1, 24],
+            [3685.1, 3699.4, 3683.2, 3694.8, 34], [3694.8, 3704.07, 3688.5, 3690.2, 29],
+            [3690.2, 3693.8, 3679.1, 3681.5, 20], [3681.5, 3688.9, 3676.8, 3683.06, 26],
+            [3683.06, 3691.0, 3679.5, 3687.4, 23], [3687.4, 3694.2, 3680.1, 3683.06, 27]
+          ]
+        },
+        '4H': {
+          label: '4H',
+          base: 3654.00,
+          res: 3718.20,
+          sup: 3644.20,
+          candles: [
+            [3642.0, 3658.4, 3638.2, 3654.6, 18], [3654.6, 3669.1, 3649.0, 3665.2, 23],
+            [3665.2, 3674.0, 3656.5, 3659.8, 20], [3659.8, 3664.5, 3644.2, 3648.1, 27],
+            [3648.1, 3661.8, 3645.0, 3658.9, 22], [3658.9, 3682.4, 3655.3, 3679.2, 33],
+            [3679.2, 3695.0, 3672.1, 3691.4, 30], [3691.4, 3712.6, 3686.8, 3706.5, 36],
+            [3706.5, 3718.2, 3692.4, 3697.1, 29], [3697.1, 3702.5, 3674.0, 3678.4, 31],
+            [3678.4, 3688.9, 3665.19, 3671.8, 25], [3671.8, 3686.0, 3668.2, 3681.4, 24],
+            [3681.4, 3704.07, 3677.5, 3689.6, 28], [3689.6, 3694.2, 3678.1, 3683.06, 27],
+            [3683.06, 3690.5, 3675.2, 3686.8, 25], [3686.8, 3693.1, 3679.0, 3683.06, 26]
+          ]
+        },
+        '1D': {
+          label: '1D',
+          base: 3592.00,
+          res: 3825.17,
+          sup: 3661.20,
+          candles: [
+            [3548.0, 3578.5, 3532.8, 3571.2, 21], [3571.2, 3604.0, 3564.1, 3598.6, 26],
+            [3598.6, 3628.4, 3590.0, 3618.9, 29], [3618.9, 3642.1, 3602.5, 3611.4, 24],
+            [3611.4, 3655.8, 3608.2, 3649.3, 32], [3649.3, 3698.0, 3641.0, 3688.5, 35],
+            [3688.5, 3745.2, 3680.1, 3738.0, 38], [3738.0, 3825.17, 3726.4, 3796.4, 42],
+            [3796.4, 3812.0, 3732.5, 3748.2, 36], [3748.2, 3764.8, 3694.0, 3710.6, 33],
+            [3710.6, 3728.4, 3665.19, 3674.9, 30], [3674.9, 3698.5, 3661.2, 3689.1, 27],
+            [3689.1, 3704.07, 3672.0, 3679.9, 25], [3679.9, 3692.4, 3674.8, 3683.06, 28]
+          ]
+        },
+        '1W': {
+          label: '1W',
+          base: 3446.00,
+          res: 4120.80,
+          sup: 3640.00,
+          candles: [
+            [3446.38, 3520.0, 3427.95, 3504.2, 22], [3504.2, 3590.4, 3492.0, 3578.1, 27],
+            [3578.1, 3685.0, 3560.4, 3664.8, 31], [3664.8, 3790.2, 3650.0, 3772.5, 34],
+            [3772.5, 3900.44, 3754.1, 3868.0, 39], [3868.0, 4085.0, 3842.0, 4040.2, 41],
+            [4040.2, 4380.04, 3980.5, 4120.8, 45], [4120.8, 4195.0, 3890.0, 3940.5, 38],
+            [3940.5, 3980.2, 3780.4, 3824.1, 35], [3824.1, 3865.0, 3690.2, 3740.8, 32],
+            [3740.8, 3775.4, 3640.0, 3695.2, 29], [3695.2, 3738.0, 3655.0, 3671.4, 26],
+            [3671.4, 3715.8, 3660.2, 3689.5, 25], [3689.5, 3704.07, 3665.19, 3683.06, 28]
+          ]
+        }
+      };
+
+      let activeTf = '4H';
+      let showSR = true;
+      let hoverIndex = -1;
+      let mouseY = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderTV() {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        const padLeft = 16;
+        const padRight = 76;
+        const padTop = 20;
+        const padBottom = 34;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        ctx.fillStyle = '#0B0E14';
+        ctx.fillRect(0, 0, w, h);
+
+        const tf = TIMEFRAMES[activeTf];
+        const data = tf.candles;
+        let minP = Infinity, maxP = -Infinity, maxV = 1;
+        for (const c of data) {
+          if (c[2] < minP) minP = c[2];
+          if (c[1] > maxP) maxP = c[1];
+          if (c[4] > maxV) maxV = c[4];
+        }
+        const padRange = (maxP - minP) * 0.14;
+        minP -= padRange;
+        maxP += padRange;
+        const range = Math.max(10, maxP - minP);
+        const priceToY = (p) => padTop + (1 - (p - minP) / range) * plotH;
+        const yToPrice = (y) => minP + (1 - (y - padTop) / plotH) * range;
+
+        // Subtle TradingView Gridlines
+        ctx.strokeStyle = 'rgba(45, 50, 61, 0.55)';
+        ctx.lineWidth = 1;
+        const ySteps = 5;
+        for (let i = 0; i <= ySteps; i++) {
+          const pVal = minP + (range * i) / ySteps;
+          const y = Math.round(priceToY(pVal)) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(w - padRight, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#8E94A2';
+          ctx.font = '500 11px "Source Code Pro", monospace';
+          ctx.fillText('$' + pVal.toFixed(0), w - padRight + 8, y + 4);
+        }
+
+        const stepX = plotW / data.length;
+        for (let i = 0; i < data.length; i += 3) {
+          const x = Math.round(padLeft + (i + 0.5) * stepX) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x, padTop);
+          ctx.lineTo(x, padTop + plotH);
+          ctx.stroke();
+        }
+
+        // Right Price Axis Divider
+        ctx.strokeStyle = '#2D323D';
+        ctx.beginPath();
+        ctx.moveTo(w - padRight + 0.5, 0);
+        ctx.lineTo(w - padRight + 0.5, h);
+        ctx.stroke();
+
+        // Support & Resistance Zones + Lines
+        if (showSR) {
+          const resY = priceToY(tf.res);
+          const supY = priceToY(tf.sup);
+
+          // Resistance Zone Band
+          ctx.fillStyle = 'rgba(239, 83, 80, 0.10)';
+          ctx.fillRect(padLeft, resY - 8, plotW, 16);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#EF5350';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, resY);
+          ctx.lineTo(w - padRight, resY);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#EF5350';
+          ctx.fillRect(w - padRight + 2, resY - 9, padRight - 6, 18);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 10px "Source Code Pro", monospace';
+          ctx.fillText('R1 ' + tf.res.toFixed(0), w - padRight + 6, resY + 3);
+
+          // Support Zone Band
+          ctx.fillStyle = 'rgba(38, 166, 154, 0.10)';
+          ctx.fillRect(padLeft, supY - 8, plotW, 16);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#26A69A';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, supY);
+          ctx.lineTo(w - padRight, supY);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#26A69A';
+          ctx.fillRect(w - padRight + 2, supY - 9, padRight - 6, 18);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 10px "Source Code Pro", monospace';
+          ctx.fillText('S1 ' + tf.sup.toFixed(0), w - padRight + 6, supY + 3);
+        }
+
+        // Candlesticks + Bottom Volume Histogram
+        const candleW = Math.max(6, Math.min(18, stepX * 0.56));
+        for (let i = 0; i < data.length; i++) {
+          const [open, high, low, close, vol] = data[i];
+          const cx = padLeft + (i + 0.5) * stepX;
+          const isBull = close >= open;
+          const color = isBull ? '#26A69A' : '#EF5350';
+
+          // Volume bar
+          const vH = (vol / maxV) * (plotH * 0.18);
+          ctx.fillStyle = isBull ? 'rgba(38, 166, 154, 0.28)' : 'rgba(239, 83, 80, 0.28)';
+          ctx.fillRect(cx - candleW * 0.45, padTop + plotH - vH, candleW * 0.9, vH);
+
+          // Wick
+          const yHigh = priceToY(high);
+          const yLow = priceToY(low);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = i === hoverIndex ? 2 : 1.3;
+          ctx.beginPath();
+          ctx.moveTo(cx, yHigh);
+          ctx.lineTo(cx, yLow);
+          ctx.stroke();
+
+          // Body
+          const yOpen = priceToY(open);
+          const yClose = priceToY(close);
+          const topY = Math.min(yOpen, yClose);
+          const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+          ctx.fillStyle = color;
+          ctx.fillRect(cx - candleW * 0.5, topY, candleW, bodyH);
+
+          if (i === hoverIndex) {
+            ctx.strokeStyle = '#E9C349';
+            ctx.lineWidth = 1.25;
+            ctx.strokeRect(cx - candleW * 0.5 - 1, topY - 1, candleW + 2, bodyH + 2);
+          }
+        }
+
+        // Current Live Price Line
+        const lastClose = data[data.length - 1][3];
+        const liveY = priceToY(lastClose);
+        ctx.save();
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = '#E9C349';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, liveY);
+        ctx.lineTo(w - padRight, liveY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#E9C349';
+        ctx.fillRect(w - padRight + 2, liveY - 10, padRight - 6, 20);
+        ctx.fillStyle = '#181204';
+        ctx.font = '600 11px "Source Code Pro", monospace';
+        ctx.fillText(lastClose.toFixed(2), w - padRight + 6, liveY + 4);
+
+        // Interactive Crosshair on Hover
+        if (hoverIndex >= 0 && hoverIndex < data.length) {
+          const cx = padLeft + (hoverIndex + 0.5) * stepX;
+          const cy = mouseY !== null ? Math.max(padTop, Math.min(padTop + plotH, mouseY)) : priceToY(data[hoverIndex][3]);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(241, 236, 225, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, padTop);
+          ctx.lineTo(cx, padTop + plotH);
+          ctx.moveTo(padLeft, cy);
+          ctx.lineTo(w - padRight, cy);
+          ctx.stroke();
+          ctx.restore();
+
+          const hoverP = yToPrice(cy);
+          ctx.fillStyle = '#2A303B';
+          ctx.fillRect(w - padRight + 2, cy - 9, padRight - 6, 18);
+          ctx.fillStyle = '#F1ECE1';
+          ctx.font = '500 10px "Source Code Pro", monospace';
+          ctx.fillText(hoverP.toFixed(1), w - padRight + 6, cy + 3);
+        }
+      }
+
+      function updateHud(candle, idx) {
+        if (!candle) return;
+        const [o, hi, lo, cl] = candle;
+        const tf = TIMEFRAMES[activeTf];
+        const diff = cl - tf.base;
+        const pct = (diff / tf.base) * 100;
+        const sign = diff >= 0 ? '+' : '';
+        hudPrice.textContent = '$' + cl.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        hudChange.textContent = `${sign}${pct.toFixed(2)}%`;
+        hudChange.className = `font-mono text-mono-sm tabular-nums ${diff >= 0 ? 'text-success' : 'text-dark-error'}`;
+        hudOhlc.textContent = `O ${o.toFixed(2)} · H ${hi.toFixed(2)} · L ${lo.toFixed(2)}`;
+        srResLabel.textContent = `R1 $${tf.res.toFixed(2)}`;
+        srSupLabel.textContent = `S1 $${tf.sup.toFixed(2)}`;
+        hudCandleLabel.textContent = idx >= 0
+          ? `${tf.label} Candle #${idx + 1} · Close $${cl.toFixed(2)}`
+          : 'Hover chart for crosshair & OHLC';
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const padLeft = 16;
+        const padRight = 76;
+        const plotW = rect.width - padLeft - padRight;
+        const data = TIMEFRAMES[activeTf].candles;
+        const idx = Math.floor(((mx - padLeft) / plotW) * data.length);
+        mouseY = my;
+        hoverIndex = (idx >= 0 && idx < data.length) ? idx : -1;
+        updateHud(hoverIndex >= 0 ? data[hoverIndex] : data[data.length - 1], hoverIndex);
+        renderTV();
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        hoverIndex = -1;
+        mouseY = null;
+        const data = TIMEFRAMES[activeTf].candles;
+        updateHud(data[data.length - 1], -1);
+        renderTV();
+      });
+
+      document.querySelectorAll('.tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTf = btn.dataset.tf;
+          hoverIndex = -1;
+          document.querySelectorAll('.tf-btn').forEach((b) => {
+            const active = b.dataset.tf === activeTf;
+            b.className = active
+              ? 'tf-btn px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-mono text-mono-sm'
+              : 'tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface';
+          });
+          const data = TIMEFRAMES[activeTf].candles;
+          updateHud(data[data.length - 1], -1);
+          renderTV();
+        });
+      });
+
+      toggleSrBtn.addEventListener('click', () => {
+        showSR = !showSR;
+        toggleSrBtn.setAttribute('aria-pressed', String(showSR));
+        toggleSrBtn.textContent = showSR ? 'S/R On' : 'S/R Off';
+        toggleSrBtn.className = showSR
+          ? 'px-gutter-sm py-gutter-xs rounded border border-dark-primary bg-dark-surface-container font-mono text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
+        renderTV();
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        renderTV();
+      });
+
+      resizeCanvas();
+      updateHud(TIMEFRAMES[activeTf].candles[TIMEFRAMES[activeTf].candles.length - 1], -1);
+      renderTV();
+
+      // =========================================================
+      // 2. TRANSACTION MODE SWITCHING (BUYING vs SELL OLD GOLD)
+      // =========================================================
+      const buyTab = document.getElementById('mode-buy-tab');
+      const sellTab = document.getElementById('mode-sell-tab');
+      const panelBuy = document.getElementById('panel-buy');
+      const panelSell = document.getElementById('panel-sell');
+      const switchToSellBtn = document.getElementById('switch-to-sell-btn');
+
+      function setMode(mode) {
+        const isBuy = mode === 'buy';
+        buyTab.setAttribute('aria-selected', String(isBuy));
+        sellTab.setAttribute('aria-selected', String(!isBuy));
+        panelBuy.hidden = !isBuy;
+        panelSell.hidden = isBuy;
+
+        buyTab.className = isBuy
+          ? 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change'
+          : 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary';
+
+        sellTab.className = !isBuy
+          ? 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change'
+          : 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary';
+      }
+
+      buyTab.addEventListener('click', () => setMode('buy'));
+      sellTab.addEventListener('click', () => setMode('sell'));
+      switchToSellBtn.addEventListener('click', () => setMode('sell'));
+
+      // =========================================================
+      // 3. LIVE OLD GOLD VALUATION & AUTOMATIC MAIL DISPATCH
+      // =========================================================
+      let selectedKarat = '22';
+      let selectedRate = 11700;
+      const PURITY_MAP = { '24': '99.9%', '22': '91.6%', '18': '75.0%', '14': '58.5%' };
+      const USD_INR = 92.29;
+
+      const weightInput = document.getElementById('gold-weight-input');
+      const estimateInrEl = document.getElementById('estimate-inr');
+      const estimateUsdEl = document.getElementById('estimate-usd');
+      const summaryRateEl = document.getElementById('summary-rate');
+      const summaryWeightEl = document.getElementById('summary-weight');
+      const summaryKaratBadge = document.getElementById('summary-karat-badge');
+
+      function formatInr(amount) {
+        return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function recalcQuote() {
+        const w = Math.max(0, parseFloat(weightInput.value) || 0);
+        const totalInr = w * selectedRate;
+        const totalUsd = totalInr / USD_INR;
+        estimateInrEl.textContent = formatInr(totalInr);
+        estimateUsdEl.textContent = `≈ $${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD at ₹${USD_INR.toFixed(2)}/USD`;
+        summaryRateEl.textContent = formatInr(selectedRate);
+        summaryWeightEl.textContent = w.toFixed(2) + ' g';
+        summaryKaratBadge.textContent = `${selectedKarat}K · ${PURITY_MAP[selectedKarat]}`;
+      }
+
+      document.querySelectorAll('.karat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedKarat = btn.dataset.karat;
+          selectedRate = parseFloat(btn.dataset.rate);
+          document.querySelectorAll('.karat-btn').forEach((b) => {
+            const active = b.dataset.karat === selectedKarat;
+            b.className = active
+              ? 'karat-btn p-gutter-md rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change'
+              : 'karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary';
+          });
+          recalcQuote();
+        });
+      });
+
+      document.querySelectorAll('.weight-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          weightInput.value = parseFloat(btn.dataset.weight).toFixed(1);
+          recalcQuote();
+        });
+      });
+
+      weightInput.addEventListener('input', recalcQuote);
+      recalcQuote();
+
+      const sellForm = document.getElementById('sell-gold-form');
+      const receiptBox = document.getElementById('dispatch-receipt');
+      const receiptRef = document.getElementById('receipt-ref');
+      const receiptSummary = document.getElementById('receipt-summary');
+      const mailtoFallback = document.getElementById('mailto-fallback-link');
+      const copyQuoteBtn = document.getElementById('copy-quote-btn');
+      let lastQuoteText = '';
+
+      sellForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const w = Math.max(0.1, parseFloat(weightInput.value) || 0);
+        const totalInr = w * selectedRate;
+        const name = document.getElementById('client-name-input').value.trim();
+        const phone = document.getElementById('client-phone-input').value.trim();
+        const email = document.getElementById('client-email-input').value.trim() || 'Not provided';
+        const refId = 'SWP-' + Math.floor(1000 + Math.random() * 9000);
+
+        const subject = `SWARNAPAY Old Gold Quote [${refId}] - ${w.toFixed(2)}g (${selectedKarat}K)`;
+        const body = [
+          `SWARNAPAY — Old Gold Valuation Request`,
+          `Reference: ${refId}`,
+          `-----------------------------------`,
+          `Client Name: ${name}`,
+          `Phone: ${phone}`,
+          `Client Email: ${email}`,
+          `Gold Purity: ${selectedKarat}K (${PURITY_MAP[selectedKarat]})`,
+          `Net Weight: ${w.toFixed(2)} g`,
+          `Applied Rate: ${formatInr(selectedRate)} / g`,
+          `USD/INR Rate: ₹${USD_INR.toFixed(2)}`,
+          `Estimated Payout: ${formatInr(totalInr)}`,
+          `Branch: Kuttipuram, Malappuram`
+        ].join('\n');
+
+        lastQuoteText = body;
+        const mailtoHref = `mailto:xyz@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        mailtoFallback.setAttribute('href', mailtoHref);
+        receiptRef.textContent = `REF #${refId}`;
+        receiptSummary.textContent = `${w.toFixed(2)}g of ${selectedKarat}K gold valued at ${formatInr(totalInr)} — prepared for automatic mail dispatch to xyz@gmail.com.`;
+        receiptBox.hidden = false;
+
+        const tempLink = document.createElement('a');
+        tempLink.href = mailtoHref;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      });
+
+      copyQuoteBtn.addEventListener('click', () => {
+        if (!lastQuoteText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastQuoteText).then(() => {
+            copyQuoteBtn.querySelector('span').textContent = 'Copied';
+            setTimeout(() => {
+              copyQuoteBtn.querySelector('span').textContent = 'Copy Summary';
+            }, 1800);
+          }).catch(() => {});
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
