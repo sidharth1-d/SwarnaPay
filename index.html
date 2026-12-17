@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SWARNAPAY — Kuttipuram Jewellers &amp; Bullion Desk</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -153,6 +153,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      -webkit-text-size-adjust: 100%;
+    }
+    @media (min-width: 640px) {
+      html { scroll-padding-top: 116px; }
+    }
+    body {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(197, 160, 89, 0.16);
+    }
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -165,7 +177,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
-    canvas#xau3d { touch-action: none; }
+    canvas#xau-tv {
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .pb-safe {
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+    body.mobile-input-focused #mobile-action-bar {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
     @keyframes bullion-marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -175,47 +199,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       width: max-content;
       animation: bullion-marquee 38s linear infinite;
     }
+    @media (max-width: 639px) {
+      .marquee-track { animation-duration: 30s; }
+    }
     .marquee-wrap:hover .marquee-track,
     .marquee-wrap:focus-within .marquee-track {
       animation-play-state: paused;
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .marquee-track { animation: none; }
     }
   </style>
 </head>
 <body class="bg-light-background text-light-on-background antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
   <!-- 3D Gold Bullion Loading Sequence -->
-  <div id="swarnapay-preloader" role="status" aria-label="Loading SWARNAPAY Bullion Desk" class="fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col items-center justify-center gap-gutter-lg transition-opacity duration-surface-exit ease-surface-exit">
+  <div id="swarnapay-preloader" role="status" aria-label="Loading SWARNAPAY Bullion Desk" class="fixed inset-0 z-50 h-[100dvh] w-full overflow-hidden bg-dark-background text-dark-on-surface flex flex-col items-center justify-center gap-5 sm:gap-gutter-lg px-4 transition-opacity duration-surface-exit ease-surface-exit">
     <div class="relative flex items-center justify-center">
-      <canvas id="loader-3d-canvas" width="240" height="240" aria-hidden="true"></canvas>
+      <canvas id="loader-3d-canvas" width="240" height="240" class="block max-w-[60vw] max-h-[60vw]" aria-hidden="true"></canvas>
     </div>
 
-    <div class="flex flex-col items-center gap-gutter-xs text-center px-gutter-md">
-      <span class="font-headline text-headline-md tracking-widest text-dark-primary" data-design-text-token="headline-md">SWARNAPAY</span>
-      <span id="loader-status" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ASSAYING KERALA 24K · MCX · XAU/USD</span>
+    <div class="flex flex-col items-center gap-gutter-xs text-center px-2">
+      <span class="font-headline text-[22px] sm:text-headline-md tracking-widest text-dark-primary" data-design-text-token="headline-md">SWARNAPAY</span>
+      <span id="loader-status" class="font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">ASSAYING KERALA 24K · MCX · XAU/USD</span>
     </div>
 
-    <div class="w-56 flex flex-col gap-gutter-xs">
+    <div class="w-56 max-w-[80vw] flex flex-col gap-gutter-xs">
       <div class="w-full h-1 rounded-full bg-dark-surface-container-high overflow-hidden">
         <div id="loader-bar" class="h-full bg-dark-primary transition-transform duration-state-change origin-left" style="transform: scaleX(0);"></div>
       </div>
       <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
         <span id="loader-pct" data-design-text-token="mono-sm">0%</span>
-        <button id="skip-loader-btn" type="button" class="text-dark-primary hover:underline">Skip</button>
+        <button id="skip-loader-btn" type="button" class="text-dark-primary hover:underline px-3 py-2 -mr-3 min-h-[40px] inline-flex items-center">Skip</button>
       </div>
     </div>
   </div>
 
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen min-h-[100dvh] flex flex-col overflow-x-clip">
 
     <!-- Top Flagship Header (Light Mode with Obsidian Market Ticker Bar) -->
     <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
       <!-- Top Institutional Bullion Marquee Bar -->
-      <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-dark-outline-variant overflow-hidden marquee-wrap" aria-label="Live Kerala gold, MCX, and FX ticker">
-        <div class="marquee-track py-gutter-xs font-mono text-mono-sm tabular-nums">
+      <div class="w-full max-w-full bg-light-inverse-surface text-light-inverse-on-surface border-b border-dark-outline-variant overflow-hidden marquee-wrap" aria-label="Live Kerala gold, MCX, and FX ticker">
+        <div class="marquee-track py-1.5 sm:py-gutter-xs font-mono text-[11px] sm:text-mono-sm tabular-nums">
           <!-- Track Copy 1 -->
-          <div class="flex items-center gap-gutter-lg pr-gutter-lg shrink-0">
+          <div class="flex items-center gap-4 sm:gap-gutter-lg pr-4 sm:pr-gutter-lg shrink-0">
             <span class="inline-flex items-center gap-gutter-xs">
               <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
               <span class="text-light-inverse-primary" data-design-text-token="mono-sm">KUTTIPURAM DESK OPEN</span>
@@ -237,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-light-inverse-primary" data-design-text-token="mono-sm">BIS 916 HUID · 0% MELTING DEDUCTION</span>
           </div>
           <!-- Track Copy 2 (Seamless Loop) -->
-          <div class="flex items-center gap-gutter-lg pr-gutter-lg shrink-0" aria-hidden="true">
+          <div class="flex items-center gap-4 sm:gap-gutter-lg pr-4 sm:pr-gutter-lg shrink-0" aria-hidden="true">
             <span class="inline-flex items-center gap-gutter-xs">
               <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
               <span class="text-light-inverse-primary" data-design-text-token="mono-sm">KUTTIPURAM DESK OPEN</span>
@@ -262,55 +290,86 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Main Brand & Navigation Bar -->
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin py-2.5 sm:py-gutter-md flex items-center justify-between gap-2 sm:gap-4 lg:gap-gutter-xl">
         <!-- Brand Logo -->
-        <a href="#top" class="inline-flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group shrink-0">
-          <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0">
+        <a href="#top" class="inline-flex items-center gap-2.5 sm:gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group min-w-0">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-[42px] sm:h-[42px] shrink-0">
             <polygon points="14,2 30,2 42,14 42,30 30,42 14,42 2,30 2,14" class="fill-light-surface-container stroke-light-primary" stroke-width="1.5"></polygon>
             <polygon points="15.5,5.5 28.5,5.5 38.5,15.5 38.5,28.5 28.5,38.5 15.5,38.5 5.5,28.5 5.5,15.5" class="stroke-light-outline-variant" stroke-width="0.9"></polygon>
             <path d="M22 10.5L31 18L22 33.5L13 18L22 10.5Z" class="fill-light-surface stroke-light-primary" stroke-width="1.4" stroke-linejoin="round"></path>
             <path d="M13 18H31M22 10.5V33.5" class="stroke-accent" stroke-width="1.15"></path>
             <circle cx="22" cy="18" r="2.1" class="fill-light-primary"></circle>
           </svg>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-lg tracking-widest text-light-on-surface" data-design-text-token="title-lg">SWARNAPAY</span>
-            <span class="font-mono text-mono-sm tracking-wider text-light-primary" data-design-text-token="mono-sm">BULLION &amp; JEWELLERY HOUSE</span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-[16px] sm:text-title-lg tracking-[0.12em] sm:tracking-widest text-light-on-surface leading-tight truncate" data-design-text-token="title-lg">SWARNAPAY</span>
+            <span class="font-mono text-[9.5px] sm:text-mono-sm tracking-wide sm:tracking-wider text-light-primary leading-tight truncate" data-design-text-token="mono-sm">BULLION &amp; JEWELLERY HOUSE</span>
           </div>
         </a>
 
-        <!-- Center Editorial Navigation -->
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <!-- Center Editorial Navigation (Desktop) -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl shrink-0">
           <a href="#top" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Live Rates</a>
           <a href="#quote-desk" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Sell Old Gold</a>
-          <a href="#quote-desk" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Jewellery</a>
+          <a href="#quote-desk" class="nav-buy-link font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Jewellery</a>
           <a href="#location-map" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Showroom</a>
         </nav>
 
-        <!-- Direct Desk Call & Primary Quote CTA -->
-        <div class="flex items-center gap-gutter-md shrink-0">
-          <a href="tel:987654321" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change tabular-nums">
+        <!-- Direct Desk Call, CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-gutter-md shrink-0">
+          <a href="tel:987654321" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[38px] rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change tabular-nums whitespace-nowrap">
             <span class="material-symbols-outlined text-light-primary" style="font-size: 16px;" aria-hidden="true">call</span>
             <span data-design-text-token="mono-sm">987654321</span>
           </a>
 
-          <a href="#quote-desk" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container">
-            <span data-design-text-token="label-lg">Get Instant Quote</span>
+          <a href="#quote-desk" class="inline-flex items-center justify-center gap-gutter-sm px-3 sm:px-gutter-md py-2 sm:py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-[13px] sm:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container">
+            <span class="sm:hidden" data-design-text-token="label-lg">Get Quote</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Get Instant Quote</span>
           </a>
+
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary transition-colors duration-state-change shrink-0">
+            <span id="mobile-menu-icon" class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+          </button>
         </div>
       </div>
+
+      <!-- Collapsible Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-4 py-3">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#top" class="mobile-nav-link inline-flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface active:border-light-primary">
+            <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">monitoring</span>
+            <span>Live Rates</span>
+          </a>
+          <a href="#quote-desk" class="mobile-nav-link nav-sell-link inline-flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface active:border-light-primary">
+            <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">payments</span>
+            <span>Sell Old Gold</span>
+          </a>
+          <a href="#quote-desk" class="mobile-nav-link nav-buy-link inline-flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface active:border-light-primary">
+            <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">diamond</span>
+            <span>Jewellery</span>
+          </a>
+          <a href="#location-map" class="mobile-nav-link inline-flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface active:border-light-primary">
+            <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">location_on</span>
+            <span>Showroom</span>
+          </a>
+        </div>
+        <a href="tel:987654321" class="mobile-nav-link mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded border border-light-primary bg-light-surface-container-lowest font-mono text-mono-sm text-light-primary tabular-nums">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">call</span>
+          <span>Call Desk · 987654321</span>
+        </a>
+      </nav>
     </header>
 
     <main id="top" class="flex-1 flex flex-col">
 
       <!-- Section 1: Jeweller Editorial + Local/MCX/Tax Sub-Division & Dark TradingView Chart -->
       <section aria-label="Kerala Local, MCX, Tax Rates and TradingView XAUUSD Chart" class="border-b border-light-outline-variant bg-light-surface">
-        <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin py-6 sm:py-8 lg:py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-xl items-start">
 
           <!-- Left Column (5 cols): Editorial + Local, MCX & Tax Sub-Division -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KUTTIPURAM, MALAPPURAM · LIVE ASSAY</span>
-              <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-gutter-md min-w-0">
+            <div class="flex flex-col gap-1.5 sm:gap-gutter-xs">
+              <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">KUTTIPURAM, MALAPPURAM · LIVE ASSAY</span>
+              <h1 class="font-display text-[28px] leading-[34px] sm:text-display-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
                 Pure Kerala Gold Value, Indexed to Live Markets.
               </h1>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
@@ -319,106 +378,106 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Sub-Division 1: Local Kerala & MCX Rates -->
-            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">LOCAL KERALA &amp; MCX RATES</span>
-                <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">DEC 17, 2026</span>
+            <div class="p-3.5 sm:p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3 sm:gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2 sm:pb-gutter-xs">
+                <span class="font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">LOCAL KERALA &amp; MCX RATES</span>
+                <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary tabular-nums shrink-0" data-design-text-token="mono-sm">DEC 17, 2026</span>
               </div>
 
-              <div class="grid grid-cols-2 gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
+              <div class="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-gutter-md">
+                <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                   <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kerala 24K (99.9%)</span>
-                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹12,764 / g</span>
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹12,764/g</span>
                 </div>
-                <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                   <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kerala 22K (91.6%)</span>
-                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹11,700 / g</span>
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹11,700/g</span>
                 </div>
-                <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                   <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">MCX Gold (Feb)</span>
-                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹1,26,150 / 10g</span>
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹1,26,150/10g</span>
                 </div>
-                <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                   <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">USD / INR Spot</span>
-                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹92.29</span>
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹92.29</span>
                 </div>
               </div>
             </div>
 
             <!-- Sub-Division 2: Tax & Duty Breakdown -->
-            <div class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TAX &amp; DUTY STRUCTURE</span>
-              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3% GST</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Retail purchase</span>
+            <div class="p-3.5 sm:p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1.5 sm:gap-gutter-xs">
+              <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">TAX &amp; DUTY STRUCTURE</span>
+              <div class="grid grid-cols-3 gap-2 sm:gap-gutter-sm pt-1 sm:pt-gutter-xs">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">3% GST</span>
+                  <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">Retail purchase</span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">0% Tax</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Old-gold sale</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-tertiary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">0% Tax</span>
+                  <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">Old-gold sale</span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6% Duty</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In MCX spot</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">6% Duty</span>
+                  <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-tight" data-design-text-token="body-sm">In MCX spot</span>
                 </div>
               </div>
             </div>
 
             <!-- Primary & Secondary Hero Actions -->
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#quote-desk" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
-                <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-gutter-md pt-gutter-xs">
+              <a href="#quote-desk" class="nav-sell-link inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3 sm:px-gutter-lg py-2.5 sm:py-gutter-md min-h-[48px] rounded bg-light-primary text-light-on-primary font-label text-[13px] sm:text-label-lg whitespace-nowrap transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">calculate</span>
                 <span data-design-text-token="label-lg">Value Old Gold</span>
               </a>
-              <a href="#location-map" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-primary">
-                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              <a href="#location-map" class="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3 sm:px-gutter-lg py-2.5 sm:py-gutter-md min-h-[48px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-[13px] sm:text-label-lg whitespace-nowrap transition-colors duration-state-change hover:border-light-primary">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">location_on</span>
                 <span data-design-text-token="label-lg">Kuttipuram Map</span>
               </a>
             </div>
           </div>
 
           <!-- Right Column (7 cols): Dark-Theme TradingView-Style Chart with Support & Resistance -->
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7 min-w-0">
             <div class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface">
               <!-- Dark Chart Top Bar -->
-              <div class="px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
-                <div class="flex flex-col">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">XAU/USD · TRADINGVIEW SPOT</span>
-                    <span id="hud-change" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+0.59%</span>
+              <div class="px-3.5 sm:px-gutter-lg py-3 sm:py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 sm:gap-gutter-md">
+                <div class="flex flex-col min-w-0">
+                  <div class="flex items-center gap-2 sm:gap-gutter-sm">
+                    <span class="font-mono text-[11px] sm:text-mono-sm text-dark-primary" data-design-text-token="mono-sm">XAU/USD · TRADINGVIEW SPOT</span>
+                    <span id="hud-change" class="font-mono text-[11px] sm:text-mono-sm text-success tabular-nums shrink-0" data-design-text-token="mono-sm">+0.59%</span>
                   </div>
-                  <div class="flex flex-wrap items-baseline gap-gutter-md">
-                    <span id="hud-price" class="font-mono text-title-lg text-dark-on-surface tabular-nums" data-design-text-token="title-lg">$3,683.06</span>
-                    <span id="hud-ohlc" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">O 3,689.60 · H 3,694.20 · L 3,678.10</span>
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 sm:gap-gutter-md">
+                    <span id="hud-price" class="font-mono text-[20px] sm:text-title-lg text-dark-on-surface tabular-nums" data-design-text-token="title-lg">$3,683.06</span>
+                    <span id="hud-ohlc" class="font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">O 3,689.60 · H 3,694.20 · L 3,678.10</span>
                   </div>
                 </div>
 
                 <!-- Timeframe & S/R Controls -->
-                <div class="flex items-center gap-gutter-sm">
-                  <div role="tablist" aria-label="Chart timeframe" class="inline-flex p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-gutter-xs">
-                    <button type="button" data-tf="1H" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1H</button>
-                    <button type="button" data-tf="4H" class="tf-btn px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-mono text-mono-sm">4H</button>
-                    <button type="button" data-tf="1D" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1D</button>
-                    <button type="button" data-tf="1W" class="tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1W</button>
+                <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+                  <div role="tablist" aria-label="Chart timeframe" class="grid grid-cols-4 flex-1 sm:flex-none sm:inline-flex p-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-1">
+                    <button type="button" data-tf="1H" class="tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1H</button>
+                    <button type="button" data-tf="4H" class="tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded bg-dark-primary text-dark-on-primary font-mono text-[11px] sm:text-mono-sm">4H</button>
+                    <button type="button" data-tf="1D" class="tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1D</button>
+                    <button type="button" data-tf="1W" class="tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">1W</button>
                   </div>
-                  <button id="toggle-sr-btn" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded border border-dark-primary bg-dark-surface-container font-mono text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <button id="toggle-sr-btn" type="button" aria-pressed="true" class="px-3 py-1.5 min-h-[42px] sm:min-h-[36px] rounded border border-dark-primary bg-dark-surface-container font-mono text-[11px] sm:text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0">
                     S/R On
                   </button>
                 </div>
               </div>
 
               <!-- Support & Resistance Legend Strip -->
-              <div class="px-gutter-lg py-gutter-xs border-b border-dark-outline-variant bg-dark-surface-dim flex flex-wrap items-center justify-between gap-gutter-sm">
-                <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm tabular-nums">
+              <div class="px-3.5 sm:px-gutter-lg py-2 sm:py-gutter-xs border-b border-dark-outline-variant bg-dark-surface-dim flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-gutter-md font-mono text-[11px] sm:text-mono-sm tabular-nums">
                   <span id="sr-res-label" class="text-dark-error" data-design-text-token="mono-sm">R1 $3,718.20</span>
                   <span id="sr-sup-label" class="text-success" data-design-text-token="mono-sm">S1 $3,644.20</span>
                 </div>
-                <span id="hud-candle-label" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hover chart for crosshair &amp; OHLC</span>
+                <span id="hud-candle-label" class="font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Tap chart for crosshair &amp; OHLC</span>
               </div>
 
               <!-- TradingView-Style Dark Canvas -->
-              <div class="relative">
-                <canvas id="xau-tv" class="w-full block cursor-crosshair" style="height: 360px;" aria-label="Dark-theme TradingView-style XAUUSD candlestick chart with Support and Resistance"></canvas>
+              <div class="relative w-full">
+                <canvas id="xau-tv" class="w-full h-[250px] sm:h-[320px] md:h-[360px] block cursor-crosshair" aria-label="Dark-theme TradingView-style XAUUSD candlestick chart with Support and Resistance"></canvas>
               </div>
             </div>
           </div>
@@ -428,46 +487,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Brand Trust & Hallmark Authority Strip -->
       <section aria-label="SWARNAPAY Assay &amp; Trust Standards" class="border-b border-light-outline-variant bg-light-surface">
-        <div class="max-w-7xl mx-auto px-page-margin py-gutter-md grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">verified</span>
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">BIS 916 Hallmarked</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Certified Kerala purity standard</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin py-4 sm:py-gutter-md grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-gutter-md">
+          <div class="flex items-center gap-2.5 sm:gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-[13px] sm:text-label-lg text-light-on-surface leading-tight" data-design-text-token="label-lg">BIS 916 Hallmarked</span>
+              <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-snug" data-design-text-token="body-sm">Certified Kerala purity standard</span>
             </div>
           </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">science</span>
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">XRF Purity Testing</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-destructive live carat assay</span>
+          <div class="flex items-center gap-2.5 sm:gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">science</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-[13px] sm:text-label-lg text-light-on-surface leading-tight" data-design-text-token="label-lg">XRF Purity Testing</span>
+              <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-snug" data-design-text-token="body-sm">Non-destructive live carat assay</span>
             </div>
           </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">percent</span>
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Zero Melting Deduction</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Full market weight paid on old gold</span>
+          <div class="flex items-center gap-2.5 sm:gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">percent</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-[13px] sm:text-label-lg text-light-on-surface leading-tight" data-design-text-token="label-lg">Zero Melting Deduction</span>
+              <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-snug" data-design-text-token="body-sm">Full market weight paid on old gold</span>
             </div>
           </div>
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0">bolt</span>
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Instant IMPS / Cash</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Same-minute settlement at desk</span>
+          <div class="flex items-center gap-2.5 sm:gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">bolt</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-[13px] sm:text-label-lg text-light-on-surface leading-tight" data-design-text-token="label-lg">Instant IMPS / Cash</span>
+              <span class="font-body text-[11px] sm:text-body-sm text-light-on-surface-variant leading-snug" data-design-text-token="body-sm">Same-minute settlement at desk</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Section 2: Quote & Transaction Workbench (Light Mode) -->
-      <section id="quote-desk" class="py-section bg-light-surface-container-low border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+      <section id="quote-desk" class="py-10 sm:py-12 lg:py-section bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin flex flex-col gap-6 lg:gap-gutter-xl">
 
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs max-w-xl">
-              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">JEWELLERY &amp; EXCHANGE DESK</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-gutter-md">
+            <div class="flex flex-col gap-1 sm:gap-gutter-xs max-w-xl">
+              <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">JEWELLERY &amp; EXCHANGE DESK</span>
+              <h2 class="font-headline text-[26px] leading-[32px] sm:text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
                 Select Your Service
               </h2>
             </div>
@@ -477,45 +536,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Two Option Selector Cards -->
-          <div role="tablist" aria-label="Transaction mode" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div role="tablist" aria-label="Transaction mode" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-gutter-lg items-stretch">
             <!-- Option 1: Buying Jewelry -->
-            <button role="tab" id="mode-buy-tab" aria-selected="false" aria-controls="panel-buy" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <div class="flex items-start justify-between gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">diamond</span>
-                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buying Jewelry</span>
+            <button role="tab" id="mode-buy-tab" aria-selected="false" aria-controls="panel-buy" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2 sm:gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">diamond</span>
+                  <span class="font-title text-[17px] sm:text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buying Jewelry</span>
                 </div>
-                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant" data-design-text-token="mono-sm">SHOWROOM</span>
+                <span class="font-mono text-[10px] sm:text-mono-sm px-2 sm:px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface-variant shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">SHOWROOM</span>
               </div>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="font-body text-[13px] sm:text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
                 Explore BIS-hallmarked 22K bridal ornaments, sovereign coins, and bespoke goldsmith pieces.
               </p>
             </button>
 
             <!-- Option 2: Sell Old Gold -->
-            <button role="tab" id="mode-sell-tab" aria-selected="true" aria-controls="panel-sell" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <div class="flex items-start justify-between gap-gutter-md">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-light-primary" aria-hidden="true">payments</span>
-                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sell Old Gold</span>
+            <button role="tab" id="mode-sell-tab" aria-selected="true" aria-controls="panel-sell" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2 sm:gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">payments</span>
+                  <span class="font-title text-[17px] sm:text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sell Old Gold</span>
                 </div>
-                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary" data-design-text-token="mono-sm">INSTANT QUOTE</span>
+                <span class="font-mono text-[10px] sm:text-mono-sm px-2 sm:px-gutter-sm py-1 rounded bg-light-primary text-light-on-primary shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">INSTANT QUOTE</span>
               </div>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="font-body text-[13px] sm:text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
                 Enter your gold quantity and purity to calculate today&#39;s payout and dispatch directly to our mail desk.
               </p>
             </button>
           </div>
 
           <!-- Panel 1: Buying Jewelry (Under Construction) -->
-          <div role="tabpanel" id="panel-buy" aria-labelledby="mode-buy-tab" hidden class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
-            <div class="flex items-start gap-gutter-lg max-w-2xl">
-              <div class="p-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
-                <span class="material-symbols-outlined" style="font-size: 32px;" aria-hidden="true">construction</span>
+          <div role="tabpanel" id="panel-buy" aria-labelledby="mode-buy-tab" hidden class="p-5 sm:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-gutter-xl">
+            <div class="flex items-start gap-3.5 sm:gap-gutter-lg max-w-2xl">
+              <div class="p-3 sm:p-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 28px;" aria-hidden="true">construction</span>
               </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">STATUS · UNDER CONSTRUCTION</span>
-                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              <div class="flex flex-col gap-1 sm:gap-gutter-xs">
+                <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">STATUS · UNDER CONSTRUCTION</span>
+                <h3 class="font-headline text-[21px] leading-[27px] sm:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
                   Online Jewellery Catalogue is Under Construction
                 </h3>
                 <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
@@ -524,93 +583,102 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
-              <button id="switch-to-sell-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
+            <div class="flex flex-wrap items-center gap-gutter-md w-full md:w-auto shrink-0">
+              <button id="switch-to-sell-btn" type="button" class="w-full md:w-auto min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary-container">
                 <span data-design-text-token="label-lg">Switch to Sell Old Gold</span>
               </button>
             </div>
           </div>
 
           <!-- Panel 2: Sell Old Gold (Live Calculator + Auto Mail Dispatch) -->
-          <div role="tabpanel" id="panel-sell" aria-labelledby="mode-sell-tab" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div role="tabpanel" id="panel-sell" aria-labelledby="mode-sell-tab" class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-gutter-xl items-start">
             <!-- Left Form: Quantity, Purity & Client Details -->
-            <form id="sell-gold-form" class="lg:col-span-7 p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
-              <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
-                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Old Gold Quotation</h3>
-                <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">22K ₹11,700/g · USD/INR ₹92.29</span>
+            <form id="sell-gold-form" class="lg:col-span-7 p-4 sm:p-6 lg:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-5 sm:gap-gutter-lg min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3 sm:pb-gutter-md">
+                <h3 class="font-headline text-[22px] sm:text-headline-md text-light-on-surface" data-design-text-token="headline-md">Old Gold Quotation</h3>
+                <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">22K ₹11,700/g · USD/INR ₹92.29</span>
+              </div>
+
+              <!-- Mobile Live Payout Peek (instant feedback while editing on phones) -->
+              <div class="lg:hidden px-3.5 py-2.5 rounded bg-light-secondary-container/60 border border-light-primary/40 flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span class="font-mono text-[10px] text-light-primary tracking-wider">EST. PAYOUT</span>
+                  <span id="mobile-estimate-meta" class="font-mono text-[11px] text-light-on-secondary-container tabular-nums">22K · 8.00 g · ₹0 deduction</span>
+                </div>
+                <span id="mobile-estimate-inr" class="font-mono text-[18px] font-semibold text-light-on-secondary-container tabular-nums whitespace-nowrap">₹93,600.00</span>
               </div>
 
               <!-- Purity Selector -->
-              <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-2 sm:gap-gutter-sm">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gold Purity (Karat)</span>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Gold purity">
-                  <button type="button" data-karat="24" data-rate="12764" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
-                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">24K</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹12,764/g</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-gutter-sm" role="radiogroup" aria-label="Gold purity">
+                  <button type="button" role="radio" aria-checked="false" data-karat="24" data-rate="12764" class="karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="karat-title font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">24K</span>
+                    <span class="karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">₹12,764/g</span>
                   </button>
-                  <button type="button" data-karat="22" data-rate="11700" class="karat-btn p-gutter-md rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
-                    <span class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">22K</span>
-                    <span class="font-mono text-mono-sm text-light-on-secondary-container tabular-nums" data-design-text-token="mono-sm">₹11,700/g</span>
+                  <button type="button" role="radio" aria-checked="true" data-karat="22" data-rate="11700" class="karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="karat-title font-title text-title-md text-light-on-secondary-container leading-tight" data-design-text-token="title-md">22K</span>
+                    <span class="karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-secondary-container tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">₹11,700/g</span>
                   </button>
-                  <button type="button" data-karat="18" data-rate="9573" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
-                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">18K</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹9,573/g</span>
+                  <button type="button" role="radio" aria-checked="false" data-karat="18" data-rate="9573" class="karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="karat-title font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">18K</span>
+                    <span class="karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">₹9,573/g</span>
                   </button>
-                  <button type="button" data-karat="14" data-rate="7446" class="karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary">
-                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">14K</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹7,446/g</span>
+                  <button type="button" role="radio" aria-checked="false" data-karat="14" data-rate="7446" class="karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="karat-title font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">14K</span>
+                    <span class="karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">₹7,446/g</span>
                   </button>
                 </div>
               </div>
 
               <!-- Weight / Quantity Input -->
-              <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-2 sm:gap-gutter-sm">
                 <!-- COMPONENT: input-field-text -->
-                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1 sm:gap-gutter-xs">
                   <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Quantity / Net Weight (Grams)</span>
-                  <input id="gold-weight-input" type="number" step="0.1" min="0.1" max="10000" value="8.0" required placeholder="e.g. 8.0" aria-describedby="weight-hint" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input id="gold-weight-input" type="number" inputmode="decimal" step="0.1" min="0.1" max="10000" value="8.0" required placeholder="e.g. 8.0" aria-describedby="weight-hint" class="w-full min-h-[46px] px-3.5 sm:px-gutter-md py-2.5 sm:py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-base sm:text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                   <span id="weight-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enter net gold weight excluding stones or enamel</span>
                 </label>
 
-                <div class="flex flex-wrap items-center gap-gutter-xs">
-                  <span class="font-body text-body-sm text-light-on-surface-variant mr-gutter-xs" data-design-text-token="body-sm">Quick weight:</span>
-                  <button type="button" data-weight="4" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">4g</button>
-                  <button type="button" data-weight="8" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">8g (1 Pavan)</button>
-                  <button type="button" data-weight="16" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">16g</button>
-                  <button type="button" data-weight="40" class="weight-preset px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary">40g</button>
+                <div class="flex flex-wrap items-center gap-2 sm:gap-gutter-xs">
+                  <span class="font-body text-body-sm text-light-on-surface-variant mr-1" data-design-text-token="body-sm">Quick weight:</span>
+                  <button type="button" data-weight="4" class="weight-preset px-3 py-2 min-h-[38px] rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] sm:text-mono-sm text-light-on-surface hover:border-light-primary">4g</button>
+                  <button type="button" data-weight="8" class="weight-preset px-3 py-2 min-h-[38px] rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] sm:text-mono-sm text-light-on-surface hover:border-light-primary">8g (1 Pavan)</button>
+                  <button type="button" data-weight="16" class="weight-preset px-3 py-2 min-h-[38px] rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] sm:text-mono-sm text-light-on-surface hover:border-light-primary">16g</button>
+                  <button type="button" data-weight="40" class="weight-preset px-3 py-2 min-h-[38px] rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] sm:text-mono-sm text-light-on-surface hover:border-light-primary">40g</button>
                 </div>
               </div>
 
               <!-- Client Contact Details for Auto-Mail -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label class="flex flex-col gap-gutter-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-gutter-md">
+                <label class="flex flex-col gap-1 sm:gap-gutter-xs">
                   <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your Name</span>
-                  <input id="client-name-input" type="text" required placeholder="e.g. Arun Menon" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input id="client-name-input" type="text" autocomplete="name" required placeholder="e.g. Arun Menon" class="w-full min-h-[46px] px-3.5 sm:px-gutter-md py-2.5 sm:py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                 </label>
 
-                <label class="flex flex-col gap-gutter-xs">
+                <label class="flex flex-col gap-1 sm:gap-gutter-xs">
                   <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Phone Number</span>
-                  <input id="client-phone-input" type="tel" inputmode="numeric" required placeholder="e.g. 9876543210" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input id="client-phone-input" type="tel" autocomplete="tel" inputmode="numeric" required placeholder="e.g. 9876543210" class="w-full min-h-[46px] px-3.5 sm:px-gutter-md py-2.5 sm:py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-mono text-base sm:text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                 </label>
               </div>
 
               <!-- COMPONENT: input-field-icon -->
-              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1 sm:gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your Email (Optional for Copy)</span>
-                <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+                <div class="flex items-center gap-2.5 sm:gap-gutter-sm min-h-[46px] px-3.5 sm:px-gutter-md py-2.5 sm:py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
                   <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">mail</span>
-                  <input id="client-email-input" type="email" placeholder="you@domain.com" inputmode="email" class="w-full bg-transparent border-0 p-0 text-light-on-surface placeholder-light-outline font-body text-body-md focus:ring-0">
+                  <input id="client-email-input" type="email" autocomplete="email" placeholder="you@domain.com" inputmode="email" class="w-full bg-transparent border-0 p-0 text-light-on-surface placeholder-light-outline font-body text-base sm:text-body-md focus:ring-0">
                 </div>
               </label>
 
               <!-- Submit Action -->
-              <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              <div class="pt-1 sm:pt-gutter-sm flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-gutter-md">
+                <span class="font-body text-body-sm text-light-on-surface-variant text-center sm:text-left" data-design-text-token="body-sm">
                   Automatically sends quote to xyz@gmail.com
                 </span>
 
                 <!-- COMPONENT: button-with-icon -->
-                <button id="dispatch-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <button id="dispatch-quote-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                   <span class="material-symbols-outlined" aria-hidden="true">mail</span>
                   <span data-design-text-token="label-lg">Dispatch Quote to Mail</span>
                 </button>
@@ -618,59 +686,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </form>
 
             <!-- Right Summary: Live Valuation Readout & Auto-Mail Confirmation -->
-            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-gutter-lg min-w-0">
               <!-- COMPONENT: card-outlined -->
-              <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
-                <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ESTIMATED PAYOUT</span>
-                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live Old-Gold Value</h3>
+              <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-4 sm:p-6 lg:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 sm:gap-gutter-lg">
+                <header class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3 sm:pb-gutter-md">
+                  <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
+                    <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">ESTIMATED PAYOUT</span>
+                    <h3 class="font-title text-[18px] sm:text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live Old-Gold Value</h3>
                   </div>
-                  <span id="summary-karat-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container tabular-nums" data-design-text-token="mono-sm">22K · 91.6%</span>
+                  <span id="summary-karat-badge" class="font-mono text-[11px] sm:text-mono-sm px-2 sm:px-gutter-sm py-1 rounded bg-light-secondary-container text-light-on-secondary-container tabular-nums shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">22K · 91.6%</span>
                 </header>
 
-                <div class="flex flex-col gap-gutter-xs">
-                  <span id="estimate-inr" class="font-mono text-display-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">₹93,600.00</span>
-                  <span id="estimate-usd" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">≈ $1,014.19 USD at ₹92.29/USD</span>
+                <div class="flex flex-col gap-1 sm:gap-gutter-xs">
+                  <span id="estimate-inr" class="font-mono text-[26px] leading-[32px] sm:text-display-lg-mobile md:text-headline-lg text-light-primary tabular-nums break-words" data-design-text-token="headline-lg">₹93,600.00</span>
+                  <span id="estimate-usd" class="font-mono text-[13px] sm:text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">≈ $1,014.19 USD at ₹92.29/USD</span>
                 </div>
 
-                <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-                  <div class="flex flex-col gap-gutter-xs">
+                <dl class="grid grid-cols-2 gap-3 sm:gap-gutter-md pt-3 sm:pt-gutter-md border-t border-light-outline-variant">
+                  <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                     <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Applied Rate / g</dt>
-                    <dd id="summary-rate" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹11,700.00</dd>
+                    <dd id="summary-rate" class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹11,700.00</dd>
                   </div>
-                  <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                     <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net Weight</dt>
-                    <dd id="summary-weight" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8.00 g</dd>
+                    <dd id="summary-weight" class="font-mono text-[13px] sm:text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8.00 g</dd>
                   </div>
-                  <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                     <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Melting Deduction</dt>
-                    <dd class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">₹0.00 (0%)</dd>
+                    <dd class="font-mono text-[13px] sm:text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">₹0.00 (0%)</dd>
                   </div>
-                  <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col gap-0.5 sm:gap-gutter-xs min-w-0">
                     <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Settlement</dt>
-                    <dd class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Same-Day IMPS / Cash</dd>
+                    <dd class="font-mono text-[13px] sm:text-mono-md text-light-on-surface leading-snug" data-design-text-token="mono-md">Same-Day IMPS / Cash</dd>
                   </div>
                 </dl>
               </article>
 
               <!-- Dispatch Receipt (shown after submitting quote) -->
-              <div id="dispatch-receipt" hidden class="p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-light-primary" aria-hidden="true">mark_email_read</span>
+              <div id="dispatch-receipt" hidden class="p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col gap-3 sm:gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 sm:gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">mark_email_read</span>
                     <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quote Dispatched to Mail</span>
                   </div>
-                  <span id="receipt-ref" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">REF #SWP-8419</span>
+                  <span id="receipt-ref" class="font-mono text-[11px] sm:text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">REF #SWP-8419</span>
                 </div>
                 <p id="receipt-summary" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
                   Your valuation has been prepared for xyz@gmail.com.
                 </p>
-                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-                  <a id="mailto-fallback-link" href="mailto:xyz@gmail.com" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-primary hover:border-light-primary">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-gutter-sm pt-1 sm:pt-gutter-xs">
+                  <a id="mailto-fallback-link" href="mailto:xyz@gmail.com" class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-4 sm:px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-primary hover:border-light-primary whitespace-nowrap">
                     <span data-design-text-token="label-lg">Open Mail App</span>
                   </a>
-                  <button id="copy-quote-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-on-surface hover:border-light-primary">
+                  <button id="copy-quote-btn" type="button" class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-4 sm:px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-lg text-light-on-surface hover:border-light-primary whitespace-nowrap">
                     <span data-design-text-token="label-lg">Copy Summary</span>
                   </button>
                 </div>
@@ -682,24 +750,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Section 3: Kuttipuram Location Map & Contact Details -->
-      <section id="location-map" class="py-section bg-light-surface">
-        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+      <section id="location-map" class="py-10 sm:py-12 lg:py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-xl items-stretch">
 
           <!-- Architectural Street & Landmark Map of Kuttipuram, Malappuram -->
-          <div class="lg:col-span-7 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col">
-            <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">map</span>
-                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kuttipuram, Malappuram — Showroom Map</span>
+          <div class="lg:col-span-7 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col min-w-0">
+            <div class="px-4 sm:px-gutter-lg py-3 sm:py-gutter-md border-b border-light-outline-variant bg-light-surface-container-lowest flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 sm:gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">map</span>
+                <span class="font-title text-[14px] sm:text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">Kuttipuram, Malappuram — Showroom Map</span>
               </div>
-              <a href="https://maps.google.com/?q=Kuttipuram,Malappuram,Kerala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+              <a href="https://maps.google.com/?q=Kuttipuram,Malappuram,Kerala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] font-label text-[13px] sm:text-label-lg text-light-primary hover:underline whitespace-nowrap shrink-0">
                 <span data-design-text-token="label-lg">Open in Maps</span>
                 <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">open_in_new</span>
               </a>
             </div>
 
-            <div class="relative flex-1 min-h-72 bg-light-surface-container">
-              <svg viewBox="0 0 720 320" class="w-full h-full block" role="img" aria-label="Map of SWARNAPAY in Kuttipuram, Malappuram near NH-66 and Bharathapuzha">
+            <div class="relative flex-1 min-h-[220px] sm:min-h-72 bg-light-surface-container">
+              <svg viewBox="0 0 720 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" role="img" aria-label="Map of SWARNAPAY in Kuttipuram, Malappuram near NH-66 and Bharathapuzha">
                 <!-- Base Land -->
                 <rect width="720" height="320" fill="#EEE8DA"></rect>
                 <!-- Subtle Parcel Grid -->
@@ -715,7 +783,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <!-- Bharathapuzha River -->
                 <path d="M-20 250 C 140 230, 260 285, 420 255 C 550 230, 650 265, 740 245 L 740 285 C 650 305, 550 270, 420 295 C 260 325, 140 270, -20 290 Z" fill="#D0E7F2" stroke="#4E7A8E" stroke-width="1.2"></path>
-                <text x="530" y="268" fill="#09212C" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Bharathapuzha River</text>
+                <text x="455" y="268" fill="#09212C" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Bharathapuzha River</text>
 
                 <!-- NH-66 Highway -->
                 <path d="M 190 -10 L 265 140 L 295 330" fill="none" stroke="#FFFFFF" stroke-width="14"></path>
@@ -726,10 +794,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- Malappuram / Thrissur Cross Road -->
                 <path d="M -10 155 L 730 125" fill="none" stroke="#FFFFFF" stroke-width="10"></path>
                 <path d="M -10 155 L 730 125" fill="none" stroke="#B5AFA2" stroke-width="1"></path>
-                <text x="565" y="116" fill="#4F4A3E" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Malappuram Road</text>
+                <text x="485" y="114" fill="#4F4A3E" font-family="Poppins, sans-serif" font-size="11" font-weight="500">Malappuram Road</text>
 
                 <!-- Kuttipuram Railway Station -->
-                <g transform="translate(120, 118)">
+                <g transform="translate(158, 118)">
                   <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#FAF7F0" stroke="#4F4A3E" stroke-width="1.5"></rect>
                   <text x="0" y="4" text-anchor="middle" fill="#16181D" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">R</text>
                   <text x="0" y="24" text-anchor="middle" fill="#4F4A3E" font-family="Poppins, sans-serif" font-size="11">Kuttipuram Jn.</text>
@@ -748,43 +816,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Right Column: Address, Call & Mail Details -->
-          <div class="lg:col-span-5 p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">VISIT OR CONTACT US</span>
-              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kuttipuram Bullion Desk</h2>
+          <div class="lg:col-span-5 p-4 sm:p-6 lg:p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-5 sm:gap-gutter-lg min-w-0">
+            <div class="flex flex-col gap-1 sm:gap-gutter-xs">
+              <span class="font-mono text-[11px] sm:text-mono-sm text-light-primary" data-design-text-token="mono-sm">VISIT OR CONTACT US</span>
+              <h2 class="font-headline text-[22px] sm:text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kuttipuram Bullion Desk</h2>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
                 Walk in for spectrometer purity testing and instant settlement, or call ahead to lock your rate.
               </p>
             </div>
 
-            <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
-              <div class="flex items-center gap-gutter-md">
-                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+            <div class="flex flex-col gap-2 sm:gap-gutter-md border-t border-light-outline-variant pt-4 sm:pt-gutter-lg">
+              <div class="flex items-center gap-3 sm:gap-gutter-md px-1 py-1.5 min-h-[52px]">
+                <div class="p-2.5 sm:p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
                   <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ADDRESS</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ADDRESS</span>
                   <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kuttipuram, Malappuram, Kerala</span>
                 </div>
               </div>
 
-              <a href="tel:987654321" class="flex items-center gap-gutter-md group">
-                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary">
+              <a href="tel:987654321" class="flex items-center gap-3 sm:gap-gutter-md px-1 py-1.5 min-h-[52px] rounded-md group active:bg-light-surface-container">
+                <div class="p-2.5 sm:p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary shrink-0">
                   <span class="material-symbols-outlined" aria-hidden="true">call</span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CALL</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CALL</span>
                   <span class="font-mono text-mono-md text-light-on-surface group-hover:text-light-primary tabular-nums" data-design-text-token="mono-md">987654321</span>
                 </div>
               </a>
 
-              <a href="mailto:xyz@gmail.com" class="flex items-center gap-gutter-md group">
-                <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary">
+              <a href="mailto:xyz@gmail.com" class="flex items-center gap-3 sm:gap-gutter-md px-1 py-1.5 min-h-[52px] rounded-md group active:bg-light-surface-container">
+                <div class="p-2.5 sm:p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary group-hover:border-light-primary shrink-0">
                   <span class="material-symbols-outlined" aria-hidden="true">mail</span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MAIL</span>
-                  <span class="font-mono text-mono-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="mono-md">xyz@gmail.com</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MAIL</span>
+                  <span class="font-mono text-mono-md text-light-on-surface group-hover:text-light-primary break-all" data-design-text-token="mono-md">xyz@gmail.com</span>
                 </div>
               </a>
             </div>
@@ -795,24 +863,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Branded Bottom Footer -->
+    <!-- Branded Bottom Footer (Extra bottom padding on mobile for sticky action bar) -->
     <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
-        <div class="flex items-center gap-gutter-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-page-margin pt-5 pb-24 sm:pt-gutter-md lg:pb-gutter-md flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-gutter-sm text-center sm:text-left">
+        <div class="flex items-center gap-2 sm:gap-gutter-sm">
           <svg width="24" height="24" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0">
             <polygon points="14,2 30,2 42,14 42,30 30,42 14,42 2,30 2,14" class="fill-light-surface-container stroke-light-primary" stroke-width="2"></polygon>
             <path d="M22 10.5L31 18L22 33.5L13 18L22 10.5Z" class="fill-light-surface stroke-light-primary" stroke-width="1.8" stroke-linejoin="round"></path>
             <path d="M13 18H31M22 10.5V33.5" class="stroke-accent" stroke-width="1.4"></path>
           </svg>
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 SWARNAPAY · The Gold Exchange House · Kuttipuram, Malappuram · 987654321 · xyz@gmail.com</span>
+          <span class="font-body text-[11.5px] sm:text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 SWARNAPAY · The Gold Exchange House · Kuttipuram, Malappuram · 987654321 · xyz@gmail.com</span>
         </div>
-        <div class="flex items-center gap-gutter-md">
-          <button id="replay-loader-btn" type="button" class="font-mono text-mono-sm text-light-primary hover:underline">Replay 3D Intro</button>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">BIS 916 · KERALA BULLION</span>
+        <div class="flex items-center gap-4 sm:gap-gutter-md shrink-0">
+          <button id="replay-loader-btn" type="button" class="font-mono text-[11px] sm:text-mono-sm text-light-primary hover:underline py-1">Replay 3D Intro</button>
+          <span class="font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">BIS 916 · KERALA BULLION</span>
         </div>
       </div>
     </footer>
 
+  </div>
+
+  <!-- Sticky Mobile Quick-Action Bar (Hidden on Desktop & When Typing) -->
+  <div id="mobile-action-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface/95 backdrop-blur-md border-t border-light-outline-variant px-4 pt-2.5 pb-safe transition-all duration-200 ease-out">
+    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+      <a href="tel:987654321" class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-[13px] whitespace-nowrap active:border-light-primary">
+        <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">call</span>
+        <span>Call Desk</span>
+      </a>
+      <a href="#quote-desk" class="nav-sell-link inline-flex items-center justify-center gap-1.5 min-h-[46px] px-3 rounded bg-light-primary text-light-on-primary font-label text-[13px] whitespace-nowrap active:bg-accent">
+        <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">calculate</span>
+        <span>Sell Old Gold</span>
+      </a>
+    </div>
   </div>
 
   <script>
@@ -854,24 +936,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         preloader.classList.remove('opacity-0', 'pointer-events-none');
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        loaderCanvas.width = 240 * dpr;
-        loaderCanvas.height = 240 * dpr;
-        loaderCanvas.style.width = '240px';
-        loaderCanvas.style.height = '240px';
-        loaderCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const logicalSize = Math.min(240, Math.max(180, Math.floor(window.innerWidth * 0.56)));
+        const scaleRatio = logicalSize / 240;
+        loaderCanvas.width = logicalSize * dpr;
+        loaderCanvas.height = logicalSize * dpr;
+        loaderCanvas.style.width = `${logicalSize}px`;
+        loaderCanvas.style.height = `${logicalSize}px`;
+        loaderCtx.setTransform(dpr * scaleRatio, 0, 0, dpr * scaleRatio, 0, 0);
 
-        // 3D Faceted Bullion Octahedron / Ingot Diamond Vertices
         const verts = [
-          [0, -68, 0],   // Top apex
-          [48, -12, 0],  // Mid ring
+          [0, -68, 0],
+          [48, -12, 0],
           [0, -12, 48],
           [-48, -12, 0],
           [0, -12, -48],
-          [34, 48, 0],   // Lower bevel
+          [34, 48, 0],
           [0, 48, 34],
           [-34, 48, 0],
           [0, 48, -34],
-          [0, 72, 0]     // Bottom apex
+          [0, 72, 0]
         ];
 
         const faces = [
@@ -910,7 +993,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           loaderCtx.clearRect(0, 0, 240, 240);
 
-          // Rotating 3D Orbital Assay Rings
           loaderCtx.save();
           loaderCtx.translate(120, 120);
           loaderCtx.rotate(angleY * 0.6);
@@ -927,7 +1009,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           loaderCtx.stroke();
           loaderCtx.restore();
 
-          // Project 3D Gold Prism
           const cy = Math.cos(angleY), sy = Math.sin(angleY);
           const cx = Math.cos(angleX), sx = Math.sin(angleX);
 
@@ -976,6 +1057,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       run3DPreloader(650);
 
       // =========================================================
+      // 0B. MOBILE NAVIGATION DRAWER & KEYBOARD-AWARE ACTION BAR
+      // =========================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      function setMobileMenu(open) {
+        mobileNavDrawer.hidden = !open;
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenuIcon.textContent = open ? 'close' : 'menu';
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileNavDrawer.hidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileNavDrawer.hidden) {
+          setMobileMenu(false);
+        }
+      });
+
+      let focusClearTimer = null;
+      document.addEventListener('focusin', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          if (focusClearTimer) clearTimeout(focusClearTimer);
+          document.body.classList.add('mobile-input-focused');
+        }
+      });
+      document.addEventListener('focusout', () => {
+        if (focusClearTimer) clearTimeout(focusClearTimer);
+        focusClearTimer = setTimeout(() => {
+          const activeTag = document.activeElement && document.activeElement.tagName;
+          if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+            document.body.classList.remove('mobile-input-focused');
+          }
+        }, 120);
+      });
+
+      // =========================================================
       // 1. DARK-THEME TRADINGVIEW-STYLE XAUUSD CHART + SUPPORT/RESISTANCE
       // =========================================================
       const canvas = document.getElementById('xau-tv');
@@ -987,6 +1113,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const srResLabel = document.getElementById('sr-res-label');
       const srSupLabel = document.getElementById('sr-sup-label');
       const toggleSrBtn = document.getElementById('toggle-sr-btn');
+
+      const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const defaultChartHint = isCoarsePointer
+        ? 'Tap chart for crosshair & OHLC'
+        : 'Hover chart for crosshair & OHLC';
+      hudCandleLabel.textContent = defaultChartHint;
 
       const TIMEFRAMES = {
         '1H': {
@@ -1057,6 +1189,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let showSR = true;
       let hoverIndex = -1;
       let mouseY = null;
+      let activePointerId = null;
+
+      function getChartMetrics(w, h) {
+        const isNarrow = w < 480;
+        const padLeft = isNarrow ? 8 : 16;
+        const padRight = isNarrow ? 58 : 76;
+        const padTop = isNarrow ? 16 : 20;
+        const padBottom = isNarrow ? 24 : 34;
+        return {
+          isNarrow,
+          padLeft,
+          padRight,
+          padTop,
+          padBottom,
+          plotW: Math.max(1, w - padLeft - padRight),
+          plotH: Math.max(1, h - padTop - padBottom)
+        };
+      }
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1072,12 +1222,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const h = rect.height;
         if (w <= 0 || h <= 0) return;
 
-        const padLeft = 16;
-        const padRight = 76;
-        const padTop = 20;
-        const padBottom = 34;
-        const plotW = w - padLeft - padRight;
-        const plotH = h - padTop - padBottom;
+        const { isNarrow, padLeft, padRight, padTop, padBottom, plotW, plotH } = getChartMetrics(w, h);
+        const axisFont = isNarrow ? '500 10px "Source Code Pro", monospace' : '500 11px "Source Code Pro", monospace';
+        const tagFont = isNarrow ? '600 9.5px "Source Code Pro", monospace' : '600 10px "Source Code Pro", monospace';
 
         ctx.fillStyle = '#0B0E14';
         ctx.fillRect(0, 0, w, h);
@@ -1100,7 +1247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Subtle TradingView Gridlines
         ctx.strokeStyle = 'rgba(45, 50, 61, 0.55)';
         ctx.lineWidth = 1;
-        const ySteps = 5;
+        const ySteps = isNarrow ? 4 : 5;
         for (let i = 0; i <= ySteps; i++) {
           const pVal = minP + (range * i) / ySteps;
           const y = Math.round(priceToY(pVal)) + 0.5;
@@ -1110,8 +1257,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.stroke();
 
           ctx.fillStyle = '#8E94A2';
-          ctx.font = '500 11px "Source Code Pro", monospace';
-          ctx.fillText('$' + pVal.toFixed(0), w - padRight + 8, y + 4);
+          ctx.font = axisFont;
+          ctx.fillText('$' + pVal.toFixed(0), w - padRight + (isNarrow ? 5 : 8), y + 4);
         }
 
         const stepX = plotW / data.length;
@@ -1135,7 +1282,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const resY = priceToY(tf.res);
           const supY = priceToY(tf.sup);
 
-          // Resistance Zone Band
           ctx.fillStyle = 'rgba(239, 83, 80, 0.10)';
           ctx.fillRect(padLeft, resY - 8, plotW, 16);
           ctx.save();
@@ -1149,12 +1295,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.restore();
 
           ctx.fillStyle = '#EF5350';
-          ctx.fillRect(w - padRight + 2, resY - 9, padRight - 6, 18);
+          ctx.fillRect(w - padRight + 2, resY - 9, padRight - 4, 18);
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = '600 10px "Source Code Pro", monospace';
-          ctx.fillText('R1 ' + tf.res.toFixed(0), w - padRight + 6, resY + 3);
+          ctx.font = tagFont;
+          ctx.fillText('R1 ' + tf.res.toFixed(0), w - padRight + (isNarrow ? 4 : 6), resY + 3);
 
-          // Support Zone Band
           ctx.fillStyle = 'rgba(38, 166, 154, 0.10)';
           ctx.fillRect(padLeft, supY - 8, plotW, 16);
           ctx.save();
@@ -1168,26 +1313,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.restore();
 
           ctx.fillStyle = '#26A69A';
-          ctx.fillRect(w - padRight + 2, supY - 9, padRight - 6, 18);
+          ctx.fillRect(w - padRight + 2, supY - 9, padRight - 4, 18);
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = '600 10px "Source Code Pro", monospace';
-          ctx.fillText('S1 ' + tf.sup.toFixed(0), w - padRight + 6, supY + 3);
+          ctx.font = tagFont;
+          ctx.fillText('S1 ' + tf.sup.toFixed(0), w - padRight + (isNarrow ? 4 : 6), supY + 3);
         }
 
         // Candlesticks + Bottom Volume Histogram
-        const candleW = Math.max(6, Math.min(18, stepX * 0.56));
+        const candleW = Math.max(5, Math.min(18, stepX * 0.56));
         for (let i = 0; i < data.length; i++) {
           const [open, high, low, close, vol] = data[i];
           const cx = padLeft + (i + 0.5) * stepX;
           const isBull = close >= open;
           const color = isBull ? '#26A69A' : '#EF5350';
 
-          // Volume bar
           const vH = (vol / maxV) * (plotH * 0.18);
           ctx.fillStyle = isBull ? 'rgba(38, 166, 154, 0.28)' : 'rgba(239, 83, 80, 0.28)';
           ctx.fillRect(cx - candleW * 0.45, padTop + plotH - vH, candleW * 0.9, vH);
 
-          // Wick
           const yHigh = priceToY(high);
           const yLow = priceToY(low);
           ctx.strokeStyle = color;
@@ -1197,7 +1340,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.lineTo(cx, yLow);
           ctx.stroke();
 
-          // Body
           const yOpen = priceToY(open);
           const yClose = priceToY(close);
           const topY = Math.min(yOpen, yClose);
@@ -1226,12 +1368,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.restore();
 
         ctx.fillStyle = '#E9C349';
-        ctx.fillRect(w - padRight + 2, liveY - 10, padRight - 6, 20);
+        ctx.fillRect(w - padRight + 2, liveY - 10, padRight - 4, 20);
         ctx.fillStyle = '#181204';
-        ctx.font = '600 11px "Source Code Pro", monospace';
-        ctx.fillText(lastClose.toFixed(2), w - padRight + 6, liveY + 4);
+        ctx.font = isNarrow ? '600 9.5px "Source Code Pro", monospace' : '600 11px "Source Code Pro", monospace';
+        ctx.fillText(isNarrow ? lastClose.toFixed(1) : lastClose.toFixed(2), w - padRight + (isNarrow ? 5 : 6), liveY + 4);
 
-        // Interactive Crosshair on Hover
+        // Interactive Crosshair
         if (hoverIndex >= 0 && hoverIndex < data.length) {
           const cx = padLeft + (hoverIndex + 0.5) * stepX;
           const cy = mouseY !== null ? Math.max(padTop, Math.min(padTop + plotH, mouseY)) : priceToY(data[hoverIndex][3]);
@@ -1249,10 +1391,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           const hoverP = yToPrice(cy);
           ctx.fillStyle = '#2A303B';
-          ctx.fillRect(w - padRight + 2, cy - 9, padRight - 6, 18);
+          ctx.fillRect(w - padRight + 2, cy - 9, padRight - 4, 18);
           ctx.fillStyle = '#F1ECE1';
-          ctx.font = '500 10px "Source Code Pro", monospace';
-          ctx.fillText(hoverP.toFixed(1), w - padRight + 6, cy + 3);
+          ctx.font = tagFont;
+          ctx.fillText(hoverP.toFixed(1), w - padRight + (isNarrow ? 4 : 6), cy + 3);
         }
       }
 
@@ -1265,47 +1407,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const sign = diff >= 0 ? '+' : '';
         hudPrice.textContent = '$' + cl.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         hudChange.textContent = `${sign}${pct.toFixed(2)}%`;
-        hudChange.className = `font-mono text-mono-sm tabular-nums ${diff >= 0 ? 'text-success' : 'text-dark-error'}`;
+        hudChange.className = `font-mono text-[11px] sm:text-mono-sm tabular-nums shrink-0 ${diff >= 0 ? 'text-success' : 'text-dark-error'}`;
         hudOhlc.textContent = `O ${o.toFixed(2)} · H ${hi.toFixed(2)} · L ${lo.toFixed(2)}`;
         srResLabel.textContent = `R1 $${tf.res.toFixed(2)}`;
         srSupLabel.textContent = `S1 $${tf.sup.toFixed(2)}`;
         hudCandleLabel.textContent = idx >= 0
           ? `${tf.label} Candle #${idx + 1} · Close $${cl.toFixed(2)}`
-          : 'Hover chart for crosshair & OHLC';
+          : defaultChartHint;
       }
 
-      canvas.addEventListener('pointermove', (e) => {
+      function inspectAtClientPoint(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        const padLeft = 16;
-        const padRight = 76;
-        const plotW = rect.width - padLeft - padRight;
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        const metrics = getChartMetrics(rect.width, rect.height);
         const data = TIMEFRAMES[activeTf].candles;
-        const idx = Math.floor(((mx - padLeft) / plotW) * data.length);
+        const idx = Math.floor(((mx - metrics.padLeft) / metrics.plotW) * data.length);
         mouseY = my;
         hoverIndex = (idx >= 0 && idx < data.length) ? idx : -1;
         updateHud(hoverIndex >= 0 ? data[hoverIndex] : data[data.length - 1], hoverIndex);
         renderTV();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+          activePointerId = e.pointerId;
+        }
+        inspectAtClientPoint(e.clientX, e.clientY);
       });
 
-      canvas.addEventListener('pointerleave', () => {
-        hoverIndex = -1;
-        mouseY = null;
-        const data = TIMEFRAMES[activeTf].candles;
-        updateHud(data[data.length - 1], -1);
-        renderTV();
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' || e.pointerId === activePointerId) {
+          inspectAtClientPoint(e.clientX, e.clientY);
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (e.pointerId === activePointerId) activePointerId = null;
+      });
+
+      canvas.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === activePointerId) activePointerId = null;
+      });
+
+      canvas.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          hoverIndex = -1;
+          mouseY = null;
+          const data = TIMEFRAMES[activeTf].candles;
+          updateHud(data[data.length - 1], -1);
+          renderTV();
+        }
       });
 
       document.querySelectorAll('.tf-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeTf = btn.dataset.tf;
           hoverIndex = -1;
+          mouseY = null;
           document.querySelectorAll('.tf-btn').forEach((b) => {
             const active = b.dataset.tf === activeTf;
             b.className = active
-              ? 'tf-btn px-gutter-sm py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-mono text-mono-sm'
-              : 'tf-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface';
+              ? 'tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded bg-dark-primary text-dark-on-primary font-mono text-[11px] sm:text-mono-sm'
+              : 'tf-btn px-2 sm:px-gutter-sm py-1.5 min-h-[34px] rounded font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface';
           });
           const data = TIMEFRAMES[activeTf].candles;
           updateHud(data[data.length - 1], -1);
@@ -1318,15 +1482,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         toggleSrBtn.setAttribute('aria-pressed', String(showSR));
         toggleSrBtn.textContent = showSR ? 'S/R On' : 'S/R Off';
         toggleSrBtn.className = showSR
-          ? 'px-gutter-sm py-gutter-xs rounded border border-dark-primary bg-dark-surface-container font-mono text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change'
-          : 'px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
+          ? 'px-3 py-1.5 min-h-[42px] sm:min-h-[36px] rounded border border-dark-primary bg-dark-surface-container font-mono text-[11px] sm:text-mono-sm text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap shrink-0'
+          : 'px-3 py-1.5 min-h-[42px] sm:min-h-[36px] rounded border border-dark-outline-variant bg-dark-surface-container font-mono text-[11px] sm:text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap shrink-0';
         renderTV();
       });
 
-      window.addEventListener('resize', () => {
+      function handleChartResize() {
         resizeCanvas();
         renderTV();
-      });
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+        const ro = new ResizeObserver(handleChartResize);
+        ro.observe(canvas.parentElement);
+      }
+      window.addEventListener('resize', handleChartResize);
+      window.addEventListener('orientationchange', handleChartResize);
 
       resizeCanvas();
       updateHud(TIMEFRAMES[activeTf].candles[TIMEFRAMES[activeTf].candles.length - 1], -1);
@@ -1349,17 +1520,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         panelSell.hidden = isBuy;
 
         buyTab.className = isBuy
-          ? 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change'
-          : 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary';
+          ? 'text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+          : 'text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
 
         sellTab.className = !isBuy
-          ? 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change'
-          : 'text-left h-full p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary';
+          ? 'text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+          : 'text-left h-full p-4 sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-2.5 sm:gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
       }
 
       buyTab.addEventListener('click', () => setMode('buy'));
       sellTab.addEventListener('click', () => setMode('sell'));
       switchToSellBtn.addEventListener('click', () => setMode('sell'));
+      document.querySelectorAll('.nav-sell-link').forEach((el) => {
+        el.addEventListener('click', () => setMode('sell'));
+      });
+      document.querySelectorAll('.nav-buy-link').forEach((el) => {
+        el.addEventListener('click', () => setMode('buy'));
+      });
 
       // =========================================================
       // 3. LIVE OLD GOLD VALUATION & AUTOMATIC MAIL DISPATCH
@@ -1372,6 +1549,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const weightInput = document.getElementById('gold-weight-input');
       const estimateInrEl = document.getElementById('estimate-inr');
       const estimateUsdEl = document.getElementById('estimate-usd');
+      const mobileEstimateInrEl = document.getElementById('mobile-estimate-inr');
+      const mobileEstimateMetaEl = document.getElementById('mobile-estimate-meta');
       const summaryRateEl = document.getElementById('summary-rate');
       const summaryWeightEl = document.getElementById('summary-weight');
       const summaryKaratBadge = document.getElementById('summary-karat-badge');
@@ -1384,23 +1563,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const w = Math.max(0, parseFloat(weightInput.value) || 0);
         const totalInr = w * selectedRate;
         const totalUsd = totalInr / USD_INR;
-        estimateInrEl.textContent = formatInr(totalInr);
+        const formattedInr = formatInr(totalInr);
+        estimateInrEl.textContent = formattedInr;
         estimateUsdEl.textContent = `≈ $${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD at ₹${USD_INR.toFixed(2)}/USD`;
+        if (mobileEstimateInrEl) mobileEstimateInrEl.textContent = formattedInr;
+        if (mobileEstimateMetaEl) mobileEstimateMetaEl.textContent = `${selectedKarat}K · ${w.toFixed(2)} g · ₹0 deduction`;
         summaryRateEl.textContent = formatInr(selectedRate);
         summaryWeightEl.textContent = w.toFixed(2) + ' g';
         summaryKaratBadge.textContent = `${selectedKarat}K · ${PURITY_MAP[selectedKarat]}`;
+      }
+
+      function updateKaratStyles() {
+        document.querySelectorAll('.karat-btn').forEach((b) => {
+          const active = b.dataset.karat === selectedKarat;
+          b.setAttribute('aria-checked', String(active));
+          b.className = active
+            ? 'karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+            : 'karat-btn p-3 sm:p-gutter-md min-h-[58px] rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-center gap-0.5 sm:gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          const titleEl = b.querySelector('.karat-title');
+          const rateEl = b.querySelector('.karat-rate');
+          if (titleEl) {
+            titleEl.className = active
+              ? 'karat-title font-title text-title-md text-light-on-secondary-container leading-tight'
+              : 'karat-title font-title text-title-md text-light-on-surface leading-tight';
+          }
+          if (rateEl) {
+            rateEl.className = active
+              ? 'karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-secondary-container tabular-nums whitespace-nowrap'
+              : 'karat-rate font-mono text-[11px] sm:text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap';
+          }
+        });
       }
 
       document.querySelectorAll('.karat-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectedKarat = btn.dataset.karat;
           selectedRate = parseFloat(btn.dataset.rate);
-          document.querySelectorAll('.karat-btn').forEach((b) => {
-            const active = b.dataset.karat === selectedKarat;
-            b.className = active
-              ? 'karat-btn p-gutter-md rounded border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-gutter-xs transition-colors duration-state-change'
-              : 'karat-btn p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary';
-          });
+          updateKaratStyles();
           recalcQuote();
         });
       });
@@ -1413,6 +1612,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       weightInput.addEventListener('input', recalcQuote);
+      updateKaratStyles();
       recalcQuote();
 
       const sellForm = document.getElementById('sell-gold-form');
@@ -1455,6 +1655,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         receiptRef.textContent = `REF #${refId}`;
         receiptSummary.textContent = `${w.toFixed(2)}g of ${selectedKarat}K gold valued at ${formatInr(totalInr)} — prepared for automatic mail dispatch to xyz@gmail.com.`;
         receiptBox.hidden = false;
+
+        if (window.innerWidth < 1024) {
+          receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
         const tempLink = document.createElement('a');
         tempLink.href = mailtoHref;
